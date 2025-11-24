@@ -1,0 +1,55 @@
+Kategori,Nama_Produk,Harga
+COFFEE,Espresso,10000
+COFFEE,Sanger Mini,10000
+COFFEE,Sanger,12000
+COFFEE,Black,12000
+COFFEE,Americano,12000
+COFFEE,Latte Art,15000
+COFFEE,Cappucino,15000
+COFFEE,Tubruk,8000
+COFFEE,Iced Cappucino,15000
+COFFEE,Iced Long Black,15000
+COFFEE,Iced Sanger,15000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Coffee Apel,20000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Coffee Lemon,20000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Coffee Aren,20000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Coffee Pandan,20000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Vanilla Latte,20000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Caramel Latte,20000
+HITAM_PUTIH_NEW_ERA,Hitam Putih Hazelnut Latte,20000
+NON_COFFEE,Hot Chocolate,10000
+NON_COFFEE,Hot Lemon Tea,12000
+NON_COFFEE,Hot Green Tea,10000
+NON_COFFEE,Hot Milk,8000
+NON_COFFEE,Hot Tea,5000
+NON_COFFEE,Hot Milk Green Tea,12000
+NON_COFFEE,Hot Milk Tea,10000
+NON_COFFEE,Hot Teh Tarik,10000
+NON_COFFEE,Hot Wing/TST,12000
+NON_COFFEE,Iced Chocolate,15000
+NON_COFFEE,Iced Lemon Tea,15000
+NON_COFFEE,Iced Green Tea,12000
+NON_COFFEE,Iced Milk,10000
+NON_COFFEE,Iced Tea,8000
+NON_COFFEE,Iced Milk Green Tea,15000
+NON_COFFEE,Iced Milk Tea,10000
+FOOD_SNACK,Ayam Geprek HP+Nasi Putih,15000
+FOOD_SNACK,Ayam Geprek HP+Nasi Goreng,20000
+FOOD_SNACK,Nasi Goreng Telur,15000
+FOOD_SNACK,Indomie Kuah Telur,13000
+FOOD_SNACK,Indomie Goreng Telur,15000
+FOOD_SNACK,Indomie Nyemek Telur,15000
+FOOD_SNACK,Nugget Goreng,12000
+FOOD_SNACK,Kentang Goreng,12000
+FOOD_SNACK,Kue,2000
+JUICE,Alpukat,13000
+JUICE,Sirsak,13000
+JUICE,Wartel,13000
+JUICE,Nanas,13000
+JUICE,Jeruk,13000
+JUICE,Mangga,13000
+JUICE,Tomat,13000
+JUICE,Timun,13000
+JUICE,Terong,13000
+JUICE,Wartel+Nanas,15000
+JUICE,Wartel+Jeruk,15000

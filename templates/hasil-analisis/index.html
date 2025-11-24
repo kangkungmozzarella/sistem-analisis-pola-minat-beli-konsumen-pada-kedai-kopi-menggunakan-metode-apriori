@@ -1,0 +1,710 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}{{ title }} - Market Basket Analysis{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+    <div class="col-lg-12">
+        <!-- Page Title -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="mb-0">
+                    <i class="ph ph-shopping-basket me-2"></i>Hasil Analisis Market Basket
+                </h3>
+                <p class="text-gray-600">Hasil analisis pola minat beli konsumen Hitam Putih Café Arabica Gayo menggunakan algoritma Apriori</p>
+            </div>
+        </div>
+
+        {% if not data_available %}
+        <!-- Alert jika data tidak tersedia -->
+        <div class="alert alert-warning">
+            <i class="ph ph-warning me-2"></i>
+            <strong>Data Analisis Tidak Tersedia</strong><br>
+            Silakan jalankan Jupyter Notebook terlebih dahulu untuk menghasilkan data analisis Market Basket.
+        </div>
+        {% endif %}
+
+        <!-- Key Metrics Summary -->
+        <div class="row mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-info">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-database" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ dataset_info.basic_stats.total_transactions }}</h4>
+                        <small>Total Transaksi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-coffee" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ dataset_info.basic_stats.total_products }}</h4>
+                        <small>Produk Unik</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-success">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-link" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ apriori_results.results_summary.total_frequent_itemsets }}</h4>
+                        <small>Frequent Itemsets</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-warning">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-chart-line" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ association_results.quality_metrics.total_rules }}</h4>
+                        <small>Association Rules</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Performance Score -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-trophy me-2"></i>Model Performance Score
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                {% if evaluation_metrics.performance %}
+                                <div class="progress mb-3" style="height: 30px;">
+                                    <div class="progress-bar 
+                                        {% if evaluation_metrics.performance.overall_score >= 80 %}bg-success
+                                        {% elif evaluation_metrics.performance.overall_score >= 65 %}bg-warning
+                                        {% elif evaluation_metrics.performance.overall_score >= 50 %}bg-info
+                                        {% else %}bg-danger{% endif %}" 
+                                        role="progressbar" 
+                                        style="width: {{ evaluation_metrics.performance.overall_score }}%">
+                                        <strong>{{ "%.1f"|format(evaluation_metrics.performance.overall_score) }}/100</strong>
+                                    </div>
+                                </div>
+                                <p class="mb-0"><strong>Grade {{ evaluation_metrics.performance.grade }}:</strong> {{ evaluation_metrics.performance.interpretation }}</p>
+                                {% else %}
+                                <div class="alert alert-info">Model evaluation data tidak tersedia</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 text-center">
+                                {% if evaluation_metrics.performance %}
+                                <div class="display-4 text-{% if evaluation_metrics.performance.grade == 'A' %}success{% elif evaluation_metrics.performance.grade == 'B' %}warning{% else %}danger{% endif %}">
+                                    {{ evaluation_metrics.performance.grade }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualizations Row 1: Product Analysis -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-ranking me-2"></i>Top Products by Quantity
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="topProductsQuantityChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-currency-circle-dollar me-2"></i>Top Products by Revenue
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="topProductsRevenueChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualizations Row 2: Customer Analysis -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-users me-2"></i>Customer Segmentation
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="customerSegmentationChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-chart-bar me-2"></i>Basket Size Distribution
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="basketSizeChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualizations Row 3: Apriori Analysis -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-sitemap me-2"></i>Frequent Itemsets by Length
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="itemsetLengthChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-chart-line me-2"></i>Top Frequent Itemsets
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="topItemsetsChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualizations Row 4: Association Rules -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-scatter-chart me-2"></i>Association Rules: Confidence vs Lift Analysis
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="confidenceLiftChart" style="height: 500px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Tables Section -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-shopping-basket me-2"></i>Apriori Algorithm Results
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Minimum Support:</strong></td>
+                                        <td>{{ apriori_results.algorithm_parameters.min_support_used }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Frequent Itemsets:</strong></td>
+                                        <td>{{ apriori_results.results_summary.total_frequent_itemsets }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Avg Basket Size:</strong></td>
+                                        <td>{{ "%.2f"|format(basket_preparation.basket_statistics.avg_products_per_transaction) }} items</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Max Basket Size:</strong></td>
+                                        <td>{{ basket_preparation.basket_statistics.max_products_per_transaction }} items</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-link me-2"></i>Association Rules Results
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Total Rules:</strong></td>
+                                        <td>{{ association_results.quality_metrics.total_rules }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>High Confidence Rules:</strong></td>
+                                        <td>{{ association_results.quality_metrics.high_confidence_rules }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Average Confidence:</strong></td>
+                                        <td>{{ "%.3f"|format(association_results.quality_metrics.avg_confidence) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Average Lift:</strong></td>
+                                        <td>{{ "%.3f"|format(association_results.quality_metrics.avg_lift) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Frequent Itemsets Table -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-ranking me-2"></i>Top 15 Frequent Itemsets
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">Rank</th>
+                                        <th class="text-center">Itemset</th>
+                                        <th class="text-center">Support</th>
+                                        <th class="text-center">Length</th>
+                                        <th class="text-center">Business Impact</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if apriori_results.top_itemsets %}
+                                        {% for itemset in apriori_results.top_itemsets[:15] %}
+                                        <tr>
+                                            <td class="text-center">
+                                                <span class="badge bg-primary">{{ loop.index }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span style="color: #212529; font-weight: 600;">{{ itemset.itemsets_str }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar bg-success" style="width: {{ (itemset.support * 1000)|int }}%; color: white; font-weight: 600;">
+                                                        {{ "%.4f"|format(itemset.support) }}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-{% if itemset.length == 1 %}secondary{% elif itemset.length == 2 %}warning{% else %}success{% endif %}">
+                                                    {{ itemset.length }}
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                {% if itemset.support > 0.1 %}
+                                                    <span class="badge bg-success">High Priority</span>
+                                                {% elif itemset.support > 0.05 %}
+                                                    <span class="badge bg-warning text-dark">Medium Priority</span>
+                                                {% else %}
+                                                    <span class="badge bg-info">Standard</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="5" class="text-center">Data tidak tersedia</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Association Rules Table -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-trophy me-2"></i>Top 15 Association Rules by Confidence
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">Rank</th>
+                                        <th class="text-center">Rule</th>
+                                        <th class="text-center">Confidence</th>
+                                        <th class="text-center">Lift</th>
+                                        <th class="text-center">Support</th>
+                                        <th class="text-center">Quality</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if association_results.rules_by_category.top_by_confidence %}
+                                        {% for rule in association_results.rules_by_category.top_by_confidence[:15] %}
+                                        <tr>
+                                            <td class="text-center">
+                                                <span class="badge bg-primary">{{ loop.index }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span style="color: #212529; font-weight: 600;">{{ rule.rule_str }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar bg-warning" style="width: {{ (rule.confidence * 100)|int }}%; color: #212529; font-weight: 600;">
+                                                        {{ "%.1f"|format(rule.confidence * 100) }}%
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-{% if rule.lift >= 2 %}success{% elif rule.lift >= 1.5 %}warning{% else %}secondary{% endif %}">
+                                                    {{ "%.2f"|format(rule.lift) }}
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span style="color: #212529; font-weight: 500;">{{ "%.4f"|format(rule.support) }}</span>
+                                            </td>
+                                            <td class="text-center">
+                                                {% if rule.confidence >= 0.7 and rule.lift >= 1.5 %}
+                                                    <span class="badge bg-success">Excellent</span>
+                                                {% elif rule.confidence >= 0.6 and rule.lift >= 1.2 %}
+                                                    <span class="badge bg-warning text-dark">Good</span>
+                                                {% else %}
+                                                    <span class="badge bg-info">Standard</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="6" class="text-center">Data tidak tersedia</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Insights -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-lightbulb me-2"></i>Key Business Insights
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if business_insights.insights %}
+                            {% for insight in business_insights.insights[:5] %}
+                            <div class="alert alert-{% if insight.impact == 'High' %}info{% elif insight.impact == 'Medium' %}warning{% else %}light{% endif %}">
+                                <strong><i class="ph ph-chart-bar me-2"></i>{{ insight.category }}:</strong> {{ insight.insight }}
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="alert alert-light">
+                                <i class="ph ph-info me-2"></i>Business insights akan muncul setelah analisis selesai.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-star me-2"></i>Strategic Recommendations
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if business_insights.recommendations %}
+                            {% for rec in business_insights.recommendations[:3] %}
+                            <div class="card mb-3 border-start border-success border-3">
+                                <div class="card-body">
+                                    <h6 class="text-primary"><i class="ph ph-lightbulb me-2"></i>{{ rec.title }}</h6>
+                                    <p class="text-muted mb-2">{{ rec.description }}</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-{% if rec.impact == 'High' %}success{% elif rec.impact == 'Medium' %}warning{% else %}secondary{% endif %}">
+                                            Impact: {{ rec.impact }}
+                                        </span>
+                                        <span class="badge bg-{% if rec.effort == 'Low' %}success{% elif rec.effort == 'Medium' %}warning{% else %}danger{% endif %}">
+                                            Effort: {{ rec.effort }}
+                                        </span>
+                                        <span class="badge bg-primary">{{ rec.category }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="alert alert-light">
+                                <i class="ph ph-info me-2"></i>Rekomendasi strategis akan muncul setelah analisis selesai.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="row mb-4">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ph ph-file-text me-2"></i>Executive Summary
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <h6><i class="ph ph-target me-2 text-primary"></i>Research Objective</h6>
+                                <p class="text-muted">
+                                    Menganalisis pola minat beli konsumen di <strong>Hitam Putih Café Arabica Gayo</strong> 
+                                    menggunakan algoritma <strong>Apriori</strong> untuk menemukan frequent itemsets dan association rules.
+                                </p>
+
+                                <h6><i class="ph ph-gear me-2 text-warning"></i>Methodology</h6>
+                                <ul class="list-unstyled text-muted">
+                                    <li>• <strong>Algorithm:</strong> Apriori untuk frequent pattern mining</li>
+                                    <li>• <strong>Min Support:</strong> {{ apriori_results.algorithm_parameters.min_support_used }}</li>
+                                    <li>• <strong>Analysis:</strong> Market Basket Analysis</li>
+                                </ul>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <h6><i class="ph ph-trophy me-2 text-success"></i>Key Findings</h6>
+                                <div class="alert alert-success">
+                                    <strong>Frequent Itemsets:</strong> {{ apriori_results.results_summary.total_frequent_itemsets }}<br>
+                                    <strong>Association Rules:</strong> {{ association_results.quality_metrics.total_rules }}<br>
+                                    <strong>Strong Rules:</strong> {{ association_results.quality_metrics.strong_rules }}
+                                </div>
+
+                                <h6><i class="ph ph-lightbulb me-2 text-warning"></i>Business Impact</h6>
+                                <ul class="list-unstyled text-muted small">
+                                    <li>• Cross-selling opportunities berdasarkan association rules</li>
+                                    <li>• Optimasi inventory berdasarkan frequent itemsets</li>
+                                    <li>• Targeted marketing untuk customer segments</li>
+                                    <li>• Product bundling strategies</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript untuk Visualizations -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Data dari backend
+    const visualizationData = {{ visualization_data|tojson|safe }};
+    
+    // 1. Top Products by Quantity Chart
+    if (visualizationData.product_analysis && visualizationData.product_analysis.top_products_quantity) {
+        const productQuantityData = visualizationData.product_analysis.top_products_quantity;
+        Plotly.newPlot('topProductsQuantityChart', [{
+            x: productQuantityData.values,
+            y: productQuantityData.labels,
+            type: 'bar',
+            orientation: 'h',
+            marker: {color: '#4ECDC4'}
+        }], {
+            title: 'Top Products by Quantity Sold',
+            xaxis: {title: 'Quantity'},
+            yaxis: {title: 'Products'}
+        });
+    }
+    
+    // 2. Top Products by Revenue Chart
+    if (visualizationData.product_analysis && visualizationData.product_analysis.top_products_revenue) {
+        const productRevenueData = visualizationData.product_analysis.top_products_revenue;
+        Plotly.newPlot('topProductsRevenueChart', [{
+            x: productRevenueData.values,
+            y: productRevenueData.labels,
+            type: 'bar',
+            orientation: 'h',
+            marker: {color: '#FF6B6B'}
+        }], {
+            title: 'Top Products by Revenue',
+            xaxis: {title: 'Revenue (Rp)'},
+            yaxis: {title: 'Products'}
+        });
+    }
+    
+    // 3. Customer Segmentation Chart
+    if (visualizationData.customer_analysis && visualizationData.customer_analysis.customer_segments) {
+        const segmentData = visualizationData.customer_analysis.customer_segments;
+        Plotly.newPlot('customerSegmentationChart', [{
+            values: segmentData.values,
+            labels: segmentData.labels,
+            type: 'pie',
+            marker: {colors: ['#FF6B6B', '#4ECDC4', '#45B7D1']}
+        }], {
+            title: 'Customer Segmentation'
+        });
+    }
+    
+    // 4. Basket Size Distribution
+    if (visualizationData.basket_analysis && visualizationData.basket_analysis.basket_size_distribution) {
+        const basketSizeData = visualizationData.basket_analysis.basket_size_distribution;
+        Plotly.newPlot('basketSizeChart', [{
+            x: basketSizeData.labels,
+            y: basketSizeData.values,
+            type: 'bar',
+            marker: {color: '#96CEB4'}
+        }], {
+            title: 'Basket Size Distribution',
+            xaxis: {title: 'Basket Size'},
+            yaxis: {title: 'Frequency'}
+        });
+    }
+    
+    // 5. Itemset Length Distribution
+    if (visualizationData.apriori_analysis && visualizationData.apriori_analysis.itemset_lengths) {
+        const itemsetLengthData = visualizationData.apriori_analysis.itemset_lengths;
+        Plotly.newPlot('itemsetLengthChart', [{
+            x: itemsetLengthData.labels,
+            y: itemsetLengthData.values,
+            type: 'bar',
+            marker: {color: '#FFEAA7'}
+        }], {
+            title: 'Frequent Itemsets by Length',
+            xaxis: {title: 'Itemset Length'},
+            yaxis: {title: 'Count'}
+        });
+    }
+    
+    // 6. Top Itemsets Chart
+    if (visualizationData.apriori_analysis && visualizationData.apriori_analysis.top_itemsets) {
+        const topItemsetsData = visualizationData.apriori_analysis.top_itemsets;
+        Plotly.newPlot('topItemsetsChart', [{
+            x: topItemsetsData.values.slice(0, 10),
+            y: topItemsetsData.labels.slice(0, 10),
+            type: 'bar',
+            orientation: 'h',
+            marker: {color: '#74b9ff'}
+        }], {
+            title: 'Top 10 Frequent Itemsets by Support',
+            xaxis: {title: 'Support'},
+            yaxis: {title: 'Itemsets'}
+        });
+    }
+    
+    // 7. Confidence vs Lift Scatter Plot
+    if (visualizationData.rules_analysis && visualizationData.rules_analysis.confidence_vs_lift) {
+        const rulesData = visualizationData.rules_analysis.confidence_vs_lift;
+        Plotly.newPlot('confidenceLiftChart', [{
+            x: rulesData.confidence,
+            y: rulesData.lift,
+            mode: 'markers',
+            type: 'scatter',
+            text: rulesData.labels,
+            marker: {
+                size: rulesData.support.map(s => s * 1000),
+                color: rulesData.confidence,
+                colorscale: 'Viridis',
+                showscale: true
+            }
+        }], {
+            title: 'Association Rules: Confidence vs Lift',
+            xaxis: {title: 'Confidence'},
+            yaxis: {title: 'Lift'},
+            hovermode: 'closest'
+        });
+    }
+});
+</script>
+
+<style>
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.table th {
+    background-color: #8B4513;
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+}
+
+.table td {
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5em 0.8em;
+    border-radius: 12px;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+.progress {
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* Fix untuk badge warning */
+.badge.bg-warning {
+    color: #212529;
+}
+
+/* Pastikan semua teks terlihat */
+.table tbody td {
+    color: #212529;
+}
+</style>
+
+{% endblock %}

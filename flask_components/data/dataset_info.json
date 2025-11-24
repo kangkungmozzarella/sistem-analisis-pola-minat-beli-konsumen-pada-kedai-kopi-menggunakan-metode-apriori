@@ -1,0 +1,38 @@
+{
+  "total_rows": 921,
+  "total_columns": 7,
+  "columns": [
+    "Tanggal",
+    "ID_Transaksi",
+    "ID_Customer",
+    "Produk",
+    "Quantity",
+    "Harga_Satuan",
+    "Total_Per_Item"
+  ],
+  "missing_values": {
+    "Tanggal": 0,
+    "ID_Transaksi": 0,
+    "ID_Customer": 0,
+    "Produk": 0,
+    "Quantity": 0,
+    "Harga_Satuan": 0,
+    "Total_Per_Item": 0
+  },
+  "basic_stats": {
+    "total_transactions": 496,
+    "total_customers": 435,
+    "total_products": 44,
+    "total_revenue": 14775000.0,
+    "date_range": "1/10/2024 - 3/5/2024"
+  },
+  "data_types": {
+    "Tanggal": "object",
+    "ID_Transaksi": "object",
+    "ID_Customer": "object",
+    "Produk": "object",
+    "Quantity": "int64",
+    "Harga_Satuan": "int64",
+    "Total_Per_Item": "int64"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "generation_parameters": {
+    "min_confidence_used": 0.5,
+    "metric": "confidence"
+  },
+  "quality_metrics": {
+    "total_rules": 3,
+    "high_confidence_rules": 1,
+    "high_lift_rules": 3,
+    "strong_rules": 3,
+    "avg_confidence": 0.6994152046783625,
+    "avg_lift": 17.478362573099414,
+    "avg_conviction": 3.417722734254992,
+    "avg_support": 0.022849462365591395
+  },
+  "rules_by_category": {
+    "top_by_confidence": [
+      {
+        "rule_str": "Hot Milk → Tubruk",
+        "confidence": 0.8,
+        "lift": 20.884,
+        "support": 0.024,
+        "conviction": 4.808
+      },
+      {
+        "rule_str": "Sanger Mini → Black",
+        "confidence": 0.667,
+        "lift": 10.667,
+        "support": 0.02,
+        "conviction": 2.812
+      },
+      {
+        "rule_str": "Tubruk → Hot Milk",
+        "confidence": 0.632,
+        "lift": 20.884,
+        "support": 0.024,
+        "conviction": 2.632
+      }
+    ],
+    "top_by_lift": [
+      {
+        "rule_str": "Hot Milk → Tubruk",
+        "lift": 20.884,
+        "confidence": 0.8,
+        "support": 0.024,
+        "conviction": 4.808
+      },
+      {
+        "rule_str": "Tubruk → Hot Milk",
+        "lift": 20.884,
+        "confidence": 0.632,
+        "support": 0.024,
+        "conviction": 2.632
+      },
+      {
+        "rule_str": "Sanger Mini → Black",
+        "lift": 10.667,
+        "confidence": 0.667,
+        "support": 0.02,
+        "conviction": 2.812
+      }
+    ],
+    "strongest_rules": [
+      {
+        "rule_str": "Hot Milk → Tubruk",
+        "confidence": 0.8,
+        "lift": 20.884,
+        "support": 0.024,
+        "conviction": 4.808
+      },
+      {
+        "rule_str": "Tubruk → Hot Milk",
+        "confidence": 0.632,
+        "lift": 20.884,
+        "support": 0.024,
+        "conviction": 2.632
+      },
+      {
+        "rule_str": "Sanger Mini → Black",
+        "confidence": 0.667,
+        "lift": 10.667,
+        "support": 0.02,
+        "conviction": 2.812
+      }
+    ]
+  },
+  "rules_statistics": {
+    "confidence_distribution": {
+      "mean": 0.6994152046783625,
+      "std": 0.08885810485718164,
+      "min": 0.631578947368421,
+      "max": 0.7999999999999999
+    },
+    "lift_distribution": {
+      "mean": 17.478362573099414,
+      "std": 5.899101697825228,
+      "min": 10.666666666666666,
+      "max": 20.884210526315787
+    }
+  }
+}

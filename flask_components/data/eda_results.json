@@ -1,0 +1,570 @@
+{
+  "product_analysis": {
+    "top_products_quantity": {
+      "Espresso": 218,
+      "Sanger": 216,
+      "Americano": 209,
+      "Cappucino": 37,
+      "Latte Art": 34,
+      "Black": 31,
+      "Hot Green Tea": 22,
+      "Ice Chocolate": 21,
+      "Iced Cappucino": 21,
+      "Tubruk": 20,
+      "Hot Tea": 20,
+      "Iced Long Black": 19,
+      "Nugget Goreng": 18,
+      "Iced Sanger": 18,
+      "Hot Chocolate": 17
+    },
+    "top_products_revenue": {
+      "Sanger": 2592000,
+      "Americano": 2508000,
+      "Espresso": 2180000,
+      "Cappucino": 555000,
+      "Latte Art": 510000,
+      "Black": 372000,
+      "Ice Chocolate": 315000,
+      "Iced Cappucino": 315000,
+      "Iced Long Black": 285000,
+      "Iced Sanger": 270000,
+      "Alpukat Juice": 221000,
+      "Jeruk Juice": 221000,
+      "Timun Juice": 221000,
+      "Hot Green Tea": 220000,
+      "Nugget Goreng": 216000
+    },
+    "top_products_frequency": {
+      "Espresso": 125,
+      "Sanger": 124,
+      "Americano": 123,
+      "Cappucino": 35,
+      "Latte Art": 32,
+      "Black": 31,
+      "Iced Cappucino": 21,
+      "Ice Chocolate": 20,
+      "Tubruk": 19,
+      "Iced Long Black": 19,
+      "Hot Green Tea": 18,
+      "Iced Sanger": 18,
+      "Hot Tea": 18,
+      "Sirsak Juice": 16,
+      "Hot Chocolate": 16
+    },
+    "avg_prices": {
+      "Ayam Geprek Hp+Nasi Goreng": 20000.0,
+      "Hitam Putih Coffee Aren": 20000.0,
+      "Hitam Putih Coffee Lemon": 20000.0,
+      "Hitam Putih Caramel Latte": 20000.0,
+      "Hitam Putih Coffee Pandan": 20000.0,
+      "Hitam Putih Coffee Apel": 20000.0,
+      "Hitam Putih Vanilla Latte": 20000.0,
+      "Hitam Putih Hazelnut Latte": 20000.0,
+      "Indomie Goreng Telur": 15000.0,
+      "Indomie Nyemek Telur": 15000.0,
+      "Ayam Geprek Hp+Nasi Putih": 15000.0,
+      "Cappucino": 15000.0,
+      "Wartel+Jeruk Juice": 15000.0,
+      "Wartel+Nanas Juice": 15000.0,
+      "Latte Art": 15000.0
+    },
+    "total_unique_products": 44
+  },
+  "customer_analysis": {
+    "total_customers": 435,
+    "avg_transactions_per_customer": 1.1402298850574712,
+    "avg_spending_per_customer": 33965.51724137931,
+    "customer_segments": {
+      "Low Value": 217,
+      "Medium Value": 130,
+      "High Value": 88
+    },
+    "top_customers": {
+      "CUST400": 100000,
+      "CUST213": 90000,
+      "CUST267": 81000,
+      "CUST127": 71000,
+      "CUST225": 71000,
+      "CUST211": 71000,
+      "CUST309": 68000,
+      "CUST092": 66000,
+      "CUST239": 66000,
+      "CUST110": 66000,
+      "CUST068": 66000,
+      "CUST330": 66000,
+      "CUST271": 66000,
+      "CUST169": 66000,
+      "CUST180": 66000,
+      "CUST425": 66000,
+      "CUST372": 66000,
+      "CUST289": 65000,
+      "CUST250": 64000,
+      "CUST222": 64000
+    },
+    "customer_stats": {
+      "max_transactions": 2,
+      "min_transactions": 1,
+      "max_spending": 100000.0,
+      "min_spending": 10000.0
+    }
+  },
+  "time_analysis": {
+    "daily_sales": [
+      {
+        "Date": "2024-01-02",
+        "Daily_Revenue": 98000,
+        "Daily_Transactions": 5,
+        "Daily_Quantity": 9
+      },
+      {
+        "Date": "2024-01-03",
+        "Daily_Revenue": 110000,
+        "Daily_Transactions": 6,
+        "Daily_Quantity": 11
+      },
+      {
+        "Date": "2024-01-04",
+        "Daily_Revenue": 182000,
+        "Daily_Transactions": 7,
+        "Daily_Quantity": 15
+      },
+      {
+        "Date": "2024-01-05",
+        "Daily_Revenue": 243000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-01-06",
+        "Daily_Revenue": 214000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 17
+      },
+      {
+        "Date": "2024-01-07",
+        "Daily_Revenue": 220000,
+        "Daily_Transactions": 7,
+        "Daily_Quantity": 17
+      },
+      {
+        "Date": "2024-01-08",
+        "Daily_Revenue": 238000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-09",
+        "Daily_Revenue": 202000,
+        "Daily_Transactions": 7,
+        "Daily_Quantity": 17
+      },
+      {
+        "Date": "2024-01-10",
+        "Daily_Revenue": 240000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-01-11",
+        "Daily_Revenue": 235000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-12",
+        "Daily_Revenue": 239000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 21
+      },
+      {
+        "Date": "2024-01-13",
+        "Daily_Revenue": 233000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-14",
+        "Daily_Revenue": 222000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-15",
+        "Daily_Revenue": 206000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-16",
+        "Daily_Revenue": 244000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-17",
+        "Daily_Revenue": 222000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-18",
+        "Daily_Revenue": 237000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 21
+      },
+      {
+        "Date": "2024-01-19",
+        "Daily_Revenue": 235000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-20",
+        "Daily_Revenue": 217000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 17
+      },
+      {
+        "Date": "2024-01-21",
+        "Daily_Revenue": 234000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-22",
+        "Daily_Revenue": 228000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-23",
+        "Daily_Revenue": 237000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-01-24",
+        "Daily_Revenue": 225000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-25",
+        "Daily_Revenue": 230000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-26",
+        "Daily_Revenue": 229000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-27",
+        "Daily_Revenue": 232000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-28",
+        "Daily_Revenue": 262000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 21
+      },
+      {
+        "Date": "2024-01-29",
+        "Daily_Revenue": 230000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-01-30",
+        "Daily_Revenue": 214000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 18
+      },
+      {
+        "Date": "2024-01-31",
+        "Daily_Revenue": 239000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-01",
+        "Daily_Revenue": 230000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-02",
+        "Daily_Revenue": 290000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 23
+      },
+      {
+        "Date": "2024-02-03",
+        "Daily_Revenue": 255000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-02-04",
+        "Daily_Revenue": 232000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-05",
+        "Daily_Revenue": 254000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 21
+      },
+      {
+        "Date": "2024-02-06",
+        "Daily_Revenue": 235000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-07",
+        "Daily_Revenue": 262000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-02-08",
+        "Daily_Revenue": 229000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-09",
+        "Daily_Revenue": 255000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-10",
+        "Daily_Revenue": 270000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 23
+      },
+      {
+        "Date": "2024-02-11",
+        "Daily_Revenue": 248000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-12",
+        "Daily_Revenue": 241000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-13",
+        "Daily_Revenue": 282000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 25
+      },
+      {
+        "Date": "2024-02-14",
+        "Daily_Revenue": 221000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-15",
+        "Daily_Revenue": 268000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-02-16",
+        "Daily_Revenue": 239000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-17",
+        "Daily_Revenue": 234000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-18",
+        "Daily_Revenue": 98000,
+        "Daily_Transactions": 4,
+        "Daily_Quantity": 8
+      },
+      {
+        "Date": "2024-02-19",
+        "Daily_Revenue": 263000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-02-20",
+        "Daily_Revenue": 231000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-21",
+        "Daily_Revenue": 236000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-22",
+        "Daily_Revenue": 241000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-23",
+        "Daily_Revenue": 258000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-02-24",
+        "Daily_Revenue": 248000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-25",
+        "Daily_Revenue": 231000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-26",
+        "Daily_Revenue": 244000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-02-27",
+        "Daily_Revenue": 227000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-02-28",
+        "Daily_Revenue": 275000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-02-29",
+        "Daily_Revenue": 271000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-03-01",
+        "Daily_Revenue": 242000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 20
+      },
+      {
+        "Date": "2024-03-02",
+        "Daily_Revenue": 231000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-03-03",
+        "Daily_Revenue": 270000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 22
+      },
+      {
+        "Date": "2024-03-04",
+        "Daily_Revenue": 229000,
+        "Daily_Transactions": 8,
+        "Daily_Quantity": 19
+      },
+      {
+        "Date": "2024-03-05",
+        "Daily_Revenue": 138000,
+        "Daily_Transactions": 4,
+        "Daily_Quantity": 11
+      }
+    ],
+    "monthly_sales": [
+      {
+        "Month_Year": "2024-01",
+        "Total_Per_Item": 6597000,
+        "ID_Transaksi": 232,
+        "Quantity": 542
+      },
+      {
+        "Month_Year": "2024-02",
+        "Total_Per_Item": 7068000,
+        "ID_Transaksi": 228,
+        "Quantity": 584
+      },
+      {
+        "Month_Year": "2024-03",
+        "Total_Per_Item": 1110000,
+        "ID_Transaksi": 36,
+        "Quantity": 91
+      }
+    ],
+    "dow_sales": [
+      {
+        "Day_of_Week": "Monday",
+        "Total_Per_Item": 2133000,
+        "ID_Transaksi": 72,
+        "Quantity": 176
+      },
+      {
+        "Day_of_Week": "Tuesday",
+        "Total_Per_Item": 2108000,
+        "ID_Transaksi": 72,
+        "Quantity": 176
+      },
+      {
+        "Day_of_Week": "Wednesday",
+        "Total_Per_Item": 2030000,
+        "ID_Transaksi": 70,
+        "Quantity": 169
+      },
+      {
+        "Day_of_Week": "Thursday",
+        "Total_Per_Item": 2123000,
+        "ID_Transaksi": 71,
+        "Quantity": 174
+      },
+      {
+        "Day_of_Week": "Friday",
+        "Total_Per_Item": 2230000,
+        "ID_Transaksi": 72,
+        "Quantity": 183
+      },
+      {
+        "Day_of_Week": "Saturday",
+        "Total_Per_Item": 2134000,
+        "ID_Transaksi": 72,
+        "Quantity": 175
+      },
+      {
+        "Day_of_Week": "Sunday",
+        "Total_Per_Item": 2017000,
+        "ID_Transaksi": 67,
+        "Quantity": 164
+      }
+    ],
+    "time_stats": {
+      "avg_daily_revenue": 230859.375,
+      "avg_daily_transactions": 7.75,
+      "best_day_revenue": 290000.0,
+      "worst_day_revenue": 98000.0,
+      "total_days": 64
+    }
+  }
+}

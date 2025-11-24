@@ -1,0 +1,217 @@
+{
+  "algorithm_parameters": {
+    "min_support_used": 0.02,
+    "support_analysis": {
+      "0.01": {
+        "itemsets_count": 76,
+        "success": true
+      },
+      "0.02": {
+        "itemsets_count": 32,
+        "success": true
+      },
+      "0.03": {
+        "itemsets_count": 23,
+        "success": true
+      },
+      "0.05": {
+        "itemsets_count": 6,
+        "success": true
+      },
+      "0.1": {
+        "itemsets_count": 3,
+        "success": true
+      }
+    }
+  },
+  "results_summary": {
+    "total_frequent_itemsets": 32,
+    "itemsets_by_length": {
+      "1": 30,
+      "2": 2
+    },
+    "support_statistics": {
+      "mean": 0.05475050403225806,
+      "std": 0.0648508271902331,
+      "min": 0.020161290322580645,
+      "max": 0.25201612903225806
+    }
+  },
+  "top_itemsets": [
+    {
+      "itemsets_str": "Espresso",
+      "support": 0.25201612903225806,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Sanger",
+      "support": 0.25,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Americano",
+      "support": 0.24798387096774194,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Cappucino",
+      "support": 0.07056451612903226,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Latte Art",
+      "support": 0.06451612903225806,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Black",
+      "support": 0.0625,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Iced Cappucino",
+      "support": 0.04233870967741935,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Ice Chocolate",
+      "support": 0.04032258064516129,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Iced Long Black",
+      "support": 0.038306451612903226,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Tubruk",
+      "support": 0.038306451612903226,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Iced Sanger",
+      "support": 0.036290322580645164,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Hot Green Tea",
+      "support": 0.036290322580645164,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Hot Tea",
+      "support": 0.036290322580645164,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Jeruk Juice",
+      "support": 0.03225806451612903,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Alpukat Juice",
+      "support": 0.03225806451612903,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Hot Chocolate",
+      "support": 0.03225806451612903,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Sirsak Juice",
+      "support": 0.03225806451612903,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Sanger Mini",
+      "support": 0.03024193548387097,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Nugget Goreng",
+      "support": 0.03024193548387097,
+      "length": 1
+    },
+    {
+      "itemsets_str": "Hot Milk",
+      "support": 0.03024193548387097,
+      "length": 1
+    }
+  ],
+  "itemsets_by_category": {
+    "single_items": [
+      {
+        "itemsets_str": "Espresso",
+        "support": 0.25201612903225806
+      },
+      {
+        "itemsets_str": "Sanger",
+        "support": 0.25
+      },
+      {
+        "itemsets_str": "Americano",
+        "support": 0.24798387096774194
+      },
+      {
+        "itemsets_str": "Cappucino",
+        "support": 0.07056451612903226
+      },
+      {
+        "itemsets_str": "Latte Art",
+        "support": 0.06451612903225806
+      },
+      {
+        "itemsets_str": "Black",
+        "support": 0.0625
+      },
+      {
+        "itemsets_str": "Iced Cappucino",
+        "support": 0.04233870967741935
+      },
+      {
+        "itemsets_str": "Ice Chocolate",
+        "support": 0.04032258064516129
+      },
+      {
+        "itemsets_str": "Iced Long Black",
+        "support": 0.038306451612903226
+      },
+      {
+        "itemsets_str": "Tubruk",
+        "support": 0.038306451612903226
+      },
+      {
+        "itemsets_str": "Iced Sanger",
+        "support": 0.036290322580645164
+      },
+      {
+        "itemsets_str": "Hot Green Tea",
+        "support": 0.036290322580645164
+      },
+      {
+        "itemsets_str": "Hot Tea",
+        "support": 0.036290322580645164
+      },
+      {
+        "itemsets_str": "Jeruk Juice",
+        "support": 0.03225806451612903
+      },
+      {
+        "itemsets_str": "Alpukat Juice",
+        "support": 0.03225806451612903
+      }
+    ],
+    "pairs": [
+      {
+        "itemsets_str": "Hot Milk, Tubruk",
+        "support": 0.024193548387096774
+      },
+      {
+        "itemsets_str": "Black, Sanger Mini",
+        "support": 0.020161290322580645
+      }
+    ],
+    "larger_sets": []
+  }
+}

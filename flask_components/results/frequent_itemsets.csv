@@ -1,0 +1,33 @@
+support,itemsets,length,itemsets_str
+0.25201612903225806,frozenset({'Espresso'}),1,Espresso
+0.25,frozenset({'Sanger'}),1,Sanger
+0.24798387096774194,frozenset({'Americano'}),1,Americano
+0.07056451612903226,frozenset({'Cappucino'}),1,Cappucino
+0.06451612903225806,frozenset({'Latte Art'}),1,Latte Art
+0.0625,frozenset({'Black'}),1,Black
+0.04233870967741935,frozenset({'Iced Cappucino'}),1,Iced Cappucino
+0.04032258064516129,frozenset({'Ice Chocolate'}),1,Ice Chocolate
+0.038306451612903226,frozenset({'Iced Long Black'}),1,Iced Long Black
+0.038306451612903226,frozenset({'Tubruk'}),1,Tubruk
+0.036290322580645164,frozenset({'Iced Sanger'}),1,Iced Sanger
+0.036290322580645164,frozenset({'Hot Green Tea'}),1,Hot Green Tea
+0.036290322580645164,frozenset({'Hot Tea'}),1,Hot Tea
+0.03225806451612903,frozenset({'Jeruk Juice'}),1,Jeruk Juice
+0.03225806451612903,frozenset({'Alpukat Juice'}),1,Alpukat Juice
+0.03225806451612903,frozenset({'Hot Chocolate'}),1,Hot Chocolate
+0.03225806451612903,frozenset({'Sirsak Juice'}),1,Sirsak Juice
+0.03024193548387097,frozenset({'Sanger Mini'}),1,Sanger Mini
+0.03024193548387097,frozenset({'Nugget Goreng'}),1,Nugget Goreng
+0.03024193548387097,frozenset({'Hot Milk'}),1,Hot Milk
+0.03024193548387097,frozenset({'Timun Juice'}),1,Timun Juice
+0.03024193548387097,frozenset({'Nanas Juice'}),1,Nanas Juice
+0.03024193548387097,frozenset({'Mangga Juice'}),1,Mangga Juice
+0.028225806451612902,frozenset({'Hot Lemon Tea'}),1,Hot Lemon Tea
+0.028225806451612902,frozenset({'Tomat Juice'}),1,Tomat Juice
+0.028225806451612902,frozenset({'Wartel Juice'}),1,Wartel Juice
+0.028225806451612902,frozenset({'Kentang Goreng'}),1,Kentang Goreng
+0.028225806451612902,frozenset({'Terong Juice'}),1,Terong Juice
+0.024193548387096774,"frozenset({'Hot Milk', 'Tubruk'})",2,"Hot Milk, Tubruk"
+0.020161290322580645,frozenset({'Hot Milk Green Tea'}),1,Hot Milk Green Tea
+0.020161290322580645,frozenset({'Indomie Kuah Telur'}),1,Indomie Kuah Telur
+0.020161290322580645,"frozenset({'Black', 'Sanger Mini'})",2,"Black, Sanger Mini"

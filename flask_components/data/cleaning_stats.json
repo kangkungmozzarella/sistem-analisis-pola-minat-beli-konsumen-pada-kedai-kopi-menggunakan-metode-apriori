@@ -1,0 +1,22 @@
+{
+  "duplicates_removed": 0,
+  "inconsistent_totals_fixed": 0,
+  "invalid_entries_removed": 0,
+  "missing_dates_removed": 0,
+  "original_shape": [
+    921,
+    7
+  ],
+  "final_shape": [
+    921,
+    8
+  ],
+  "cleaning_steps": [
+    "date_conversion",
+    "duplicate_removal",
+    "product_name_standardization",
+    "data_validation",
+    "invalid_entry_removal",
+    "missing_date_handling"
+  ]
+}

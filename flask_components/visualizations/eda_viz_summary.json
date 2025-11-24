@@ -1,0 +1,22 @@
+{
+  "files_created": [
+    "top_products_quantity.html",
+    "top_products_revenue.html",
+    "product_distribution.html",
+    "customer_transaction_distribution.html",
+    "customer_spending_distribution.html",
+    "customer_segmentation.html",
+    "top_customers_spending.html",
+    "daily_revenue_trend.html",
+    "daily_transactions_trend.html",
+    "monthly_revenue_comparison.html",
+    "dow_sales_performance.html"
+  ],
+  "total_visualizations": 11,
+  "categories": [
+    "product_analysis",
+    "customer_analysis",
+    "time_analysis"
+  ],
+  "creation_timestamp": "2025-08-22T14:35:41.259263"
+}

@@ -1,0 +1,26 @@
+{
+  "libraries": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "mlxtend",
+    "scipy"
+  ],
+  "folders_created": [
+    "flask_components",
+    "models",
+    "data",
+    "visualizations",
+    "results",
+    "evaluation"
+  ],
+  "analysis_type": "Market Basket Analysis",
+  "algorithms": [
+    "Apriori",
+    "Association Rules"
+  ],
+  "target": "Analyzing Consumer Purchase Patterns at Hitam Putih Café Arabica Gayo",
+  "timestamp": "2025-08-22T14:31:51.894258"
+}

@@ -1,0 +1,177 @@
+{
+  "insights": [
+    {
+      "category": "Product Performance",
+      "insight": "Top 5 produk terlaris: Espresso, Sanger, Americano dan lainnya. Fokuskan inventory dan marketing pada produk-produk ini.",
+      "data": {
+        "top_products": [
+          "Espresso",
+          "Sanger",
+          "Americano",
+          "Cappucino",
+          "Latte Art"
+        ],
+        "total_products": 44
+      },
+      "impact": "High"
+    },
+    {
+      "category": "Customer Behavior",
+      "insight": "Rata-rata 1.1 transaksi per customer dengan spending Rp 33,966. Hanya 20.2% adalah high-value customers.",
+      "data": {
+        "Low Value": 217,
+        "Medium Value": 130,
+        "High Value": 88
+      },
+      "impact": "High"
+    },
+    {
+      "category": "Market Basket",
+      "insight": "Ditemukan 32 frequent itemsets dengan rata-rata 1.9 item per transaksi. Ada potensi besar untuk cross-selling.",
+      "data": {
+        "total_itemsets": 32,
+        "min_support": 0.02,
+        "avg_basket_size": 1.8568548387096775
+      },
+      "impact": "High"
+    },
+    {
+      "category": "Association Rules",
+      "insight": "Teridentifikasi 3 association rules dengan 3 rules berkualitas tinggi. Rules ini dapat langsung diimplementasikan untuk recommendation system.",
+      "data": {
+        "total_rules": 3,
+        "strong_rules": 3,
+        "avg_confidence": 0.6994152046783625,
+        "avg_lift": 17.478362573099414
+      },
+      "impact": "High"
+    },
+    {
+      "category": "Model Performance",
+      "insight": "Model mendapat grade A dengan score 90.0/100. Excellent - Model sangat baik untuk implementasi bisnis",
+      "data": {
+        "overall_score": 90,
+        "coverage_score": 30,
+        "diversity_score": 10,
+        "rules_quality_score": 50,
+        "grade": "A",
+        "interpretation": "Excellent - Model sangat baik untuk implementasi bisnis"
+      },
+      "impact": "Medium"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Implementasi Cross-selling Strategy",
+      "description": "Gunakan frequent itemsets untuk membuat bundle produk dan meningkatkan penjualan silang. Prioritaskan itemsets dengan support tinggi.",
+      "impact": "High",
+      "effort": "Medium",
+      "category": "Revenue Enhancement",
+      "implementation_steps": [
+        "Identifikasi top 10 frequent itemsets",
+        "Buat bundle pricing strategy",
+        "Train staff untuk cross-selling",
+        "Monitor conversion rates"
+      ]
+    },
+    {
+      "title": "Deploy Recommendation System",
+      "description": "Implementasikan sistem rekomendasi real-time berdasarkan association rules untuk meningkatkan customer experience dan sales.",
+      "impact": "High",
+      "effort": "High",
+      "category": "Digital Transformation",
+      "implementation_steps": [
+        "Setup prediction API",
+        "Integrate dengan POS system",
+        "Train staff menggunakan recommendations",
+        "A/B test effectiveness"
+      ]
+    },
+    {
+      "title": "Monitor Market Basket KPIs",
+      "description": "Establish monitoring system untuk track key metrics dan measure success dari implementation.",
+      "impact": "Medium",
+      "effort": "Low",
+      "category": "Analytics & Monitoring",
+      "implementation_steps": [
+        "Setup dashboard untuk KPI tracking",
+        "Define target values untuk setiap metric",
+        "Schedule regular review meetings",
+        "Create action plans berdasarkan trends"
+      ]
+    },
+    {
+      "title": "Develop Customer Loyalty Program",
+      "description": "Hanya 20.2% adalah high-value customers. Implementasikan loyalty program untuk increase customer lifetime value.",
+      "impact": "High",
+      "effort": "High",
+      "category": "Customer Retention",
+      "implementation_steps": [
+        "Design tiered loyalty program",
+        "Set up points/rewards system",
+        "Create targeted promotions",
+        "Measure retention improvement"
+      ]
+    },
+    {
+      "title": "Increase Average Basket Size",
+      "description": "Current average basket size adalah 1.9 items. Implement strategies untuk encourage larger purchases.",
+      "impact": "Medium",
+      "effort": "Medium",
+      "category": "Sales Enhancement",
+      "implementation_steps": [
+        "Create minimum purchase promotions",
+        "Implement \"frequently bought together\" displays",
+        "Train staff untuk suggestive selling",
+        "Track basket size improvements"
+      ]
+    }
+  ],
+  "kpis_to_monitor": [
+    {
+      "name": "Average Basket Size",
+      "current_value": 1.8568548387096775,
+      "target_improvement": "15%",
+      "measurement_frequency": "Daily"
+    },
+    {
+      "name": "Cross-sell Conversion Rate",
+      "current_value": "TBD",
+      "target_improvement": "10%",
+      "measurement_frequency": "Weekly"
+    },
+    {
+      "name": "Customer Lifetime Value",
+      "current_value": 33965.51724137931,
+      "target_improvement": "20%",
+      "measurement_frequency": "Monthly"
+    },
+    {
+      "name": "Recommendation Acceptance Rate",
+      "current_value": "TBD",
+      "target_improvement": "25%",
+      "measurement_frequency": "Daily"
+    },
+    {
+      "name": "Revenue per Transaction",
+      "current_value": "TBD",
+      "target_improvement": "12%",
+      "measurement_frequency": "Daily"
+    }
+  ],
+  "key_metrics": {
+    "total_transactions": 496,
+    "total_products": 44,
+    "frequent_itemsets_count": 32,
+    "association_rules_count": 3,
+    "model_performance_score": 90,
+    "avg_basket_size": 1.8568548387096775
+  },
+  "executive_summary": "Market Basket Analysis mengidentifikasi 32 frequent itemsets dan 3 association rules untuk Hitam Putih Café Arabica Gayo, menghasilkan 5 rekomendasi strategis untuk implementasi bisnis.",
+  "priority_actions": [
+    "Implementasi cross-selling strategy berdasarkan frequent itemsets",
+    "Deploy recommendation system untuk real-time suggestions",
+    "Setup KPI monitoring dashboard",
+    "Develop customer loyalty program"
+  ]
+}

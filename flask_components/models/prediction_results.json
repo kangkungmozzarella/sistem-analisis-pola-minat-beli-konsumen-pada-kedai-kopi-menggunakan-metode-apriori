@@ -1,0 +1,93 @@
+{
+  "test_results": [
+    {
+      "basket": [
+        "Espresso"
+      ],
+      "recommendations": []
+    },
+    {
+      "basket": [
+        "Sanger"
+      ],
+      "recommendations": []
+    },
+    {
+      "basket": [
+        "Americano"
+      ],
+      "recommendations": []
+    }
+  ],
+  "available_products": [
+    "Alpukat Juice",
+    "Americano",
+    "Ayam Geprek Hp+Nasi Goreng",
+    "Ayam Geprek Hp+Nasi Putih",
+    "Black",
+    "Cappucino",
+    "Espresso",
+    "Hitam Putih Caramel Latte",
+    "Hitam Putih Coffee Apel",
+    "Hitam Putih Coffee Aren",
+    "Hitam Putih Coffee Lemon",
+    "Hitam Putih Coffee Pandan",
+    "Hitam Putih Hazelnut Latte",
+    "Hitam Putih Vanilla Latte",
+    "Hot Chocolate",
+    "Hot Green Tea",
+    "Hot Lemon Tea",
+    "Hot Milk",
+    "Hot Milk Green Tea",
+    "Hot Tea",
+    "Ice Chocolate",
+    "Iced Cappucino",
+    "Iced Long Black",
+    "Iced Sanger",
+    "Indomie Goreng Telur",
+    "Indomie Kuah Telur",
+    "Indomie Nyemek Telur",
+    "Jeruk Juice",
+    "Kentang Goreng",
+    "Kue",
+    "Latte Art",
+    "Mangga Juice",
+    "Nanas Juice",
+    "Nugget Goreng",
+    "Sanger",
+    "Sanger Mini",
+    "Sirsak Juice",
+    "Terong Juice",
+    "Timun Juice",
+    "Tomat Juice",
+    "Tubruk",
+    "Wartel Juice",
+    "Wartel+Jeruk Juice",
+    "Wartel+Nanas Juice"
+  ],
+  "prediction_methods": [
+    "rules",
+    "itemsets",
+    "comprehensive"
+  ],
+  "test_baskets_used": [
+    [
+      "Espresso"
+    ],
+    [
+      "Sanger"
+    ],
+    [
+      "Americano"
+    ]
+  ],
+  "prediction_statistics": {
+    "total_tests_run": 3,
+    "avg_recommendations_per_basket": 0.0
+  },
+  "function_info": {
+    "predict_products": "Function available globally - takes basket and returns recommendations",
+    "display_recommendations": "Function available globally - displays recommendations formatted",
+    "comprehensive_recommendation": "Function available globally - hybrid recommendation system"
+  }
+}

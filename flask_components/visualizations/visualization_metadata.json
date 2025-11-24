@@ -1,0 +1,42 @@
+{
+  "chart_types_available": [
+    "bar",
+    "horizontal_bar",
+    "pie",
+    "line",
+    "scatter",
+    "histogram"
+  ],
+  "sections": [
+    "overview_metrics",
+    "product_analysis",
+    "customer_analysis",
+    "basket_analysis",
+    "apriori_analysis",
+    "rules_analysis",
+    "time_analysis"
+  ],
+  "total_charts": 19,
+  "creation_timestamp": "2025-08-22T14:40:31.744958",
+  "recommended_libraries": [
+    "plotly",
+    "chart.js",
+    "d3.js"
+  ],
+  "color_schemes": {
+    "primary": [
+      "#FF6B6B",
+      "#4ECDC4",
+      "#45B7D1",
+      "#96CEB4",
+      "#FFEAA7"
+    ],
+    "secondary": [
+      "#74b9ff",
+      "#fd79a8",
+      "#fdcb6e",
+      "#6c5ce7",
+      "#a29bfe"
+    ]
+  }
+}

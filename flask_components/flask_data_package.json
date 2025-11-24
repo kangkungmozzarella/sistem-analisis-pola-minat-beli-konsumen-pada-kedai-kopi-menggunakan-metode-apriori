@@ -1,0 +1,1969 @@
+{
+  "metadata": {
+    "project_title": "Market Basket Analysis - Hitam Putih Café Arabica Gayo",
+    "analysis_type": "Market Basket Analysis dengan Algoritma Apriori",
+    "creation_date": "2025-08-22T14:40:51.472887",
+    "version": "1.0.0",
+    "author": "Data Science Team",
+    "description": "Complete analysis package dengan prediction system dan business insights"
+  },
+  "dataset_info": {
+    "total_rows": 921,
+    "total_columns": 7,
+    "columns": [
+      "Tanggal",
+      "ID_Transaksi",
+      "ID_Customer",
+      "Produk",
+      "Quantity",
+      "Harga_Satuan",
+      "Total_Per_Item"
+    ],
+    "missing_values": {
+      "Tanggal": 0,
+      "ID_Transaksi": 0,
+      "ID_Customer": 0,
+      "Produk": 0,
+      "Quantity": 0,
+      "Harga_Satuan": 0,
+      "Total_Per_Item": 0
+    },
+    "basic_stats": {
+      "total_transactions": 496,
+      "total_customers": 435,
+      "total_products": 44,
+      "total_revenue": 14775000.0,
+      "date_range": "1/10/2024 - 3/5/2024"
+    },
+    "data_types": {
+      "Tanggal": "object",
+      "ID_Transaksi": "object",
+      "ID_Customer": "object",
+      "Produk": "object",
+      "Quantity": "int64",
+      "Harga_Satuan": "int64",
+      "Total_Per_Item": "int64"
+    }
+  },
+  "cleaning_stats": {
+    "duplicates_removed": 0,
+    "inconsistent_totals_fixed": 0,
+    "invalid_entries_removed": 0,
+    "missing_dates_removed": 0,
+    "original_shape": [
+      921,
+      7
+    ],
+    "final_shape": [
+      921,
+      8
+    ],
+    "cleaning_steps": [
+      "date_conversion",
+      "duplicate_removal",
+      "product_name_standardization",
+      "data_validation",
+      "invalid_entry_removal",
+      "missing_date_handling"
+    ]
+  },
+  "eda_results": {
+    "product_analysis": {
+      "top_products_quantity": {
+        "Espresso": 218,
+        "Sanger": 216,
+        "Americano": 209,
+        "Cappucino": 37,
+        "Latte Art": 34,
+        "Black": 31,
+        "Hot Green Tea": 22,
+        "Ice Chocolate": 21,
+        "Iced Cappucino": 21,
+        "Tubruk": 20,
+        "Hot Tea": 20,
+        "Iced Long Black": 19,
+        "Nugget Goreng": 18,
+        "Iced Sanger": 18,
+        "Hot Chocolate": 17
+      },
+      "top_products_revenue": {
+        "Sanger": 2592000,
+        "Americano": 2508000,
+        "Espresso": 2180000,
+        "Cappucino": 555000,
+        "Latte Art": 510000,
+        "Black": 372000,
+        "Ice Chocolate": 315000,
+        "Iced Cappucino": 315000,
+        "Iced Long Black": 285000,
+        "Iced Sanger": 270000,
+        "Alpukat Juice": 221000,
+        "Jeruk Juice": 221000,
+        "Timun Juice": 221000,
+        "Hot Green Tea": 220000,
+        "Nugget Goreng": 216000
+      },
+      "top_products_frequency": {
+        "Espresso": 125,
+        "Sanger": 124,
+        "Americano": 123,
+        "Cappucino": 35,
+        "Latte Art": 32,
+        "Black": 31,
+        "Iced Cappucino": 21,
+        "Ice Chocolate": 20,
+        "Tubruk": 19,
+        "Iced Long Black": 19,
+        "Hot Green Tea": 18,
+        "Iced Sanger": 18,
+        "Hot Tea": 18,
+        "Sirsak Juice": 16,
+        "Hot Chocolate": 16
+      },
+      "avg_prices": {
+        "Ayam Geprek Hp+Nasi Goreng": 20000.0,
+        "Hitam Putih Coffee Aren": 20000.0,
+        "Hitam Putih Coffee Lemon": 20000.0,
+        "Hitam Putih Caramel Latte": 20000.0,
+        "Hitam Putih Coffee Pandan": 20000.0,
+        "Hitam Putih Coffee Apel": 20000.0,
+        "Hitam Putih Vanilla Latte": 20000.0,
+        "Hitam Putih Hazelnut Latte": 20000.0,
+        "Indomie Goreng Telur": 15000.0,
+        "Indomie Nyemek Telur": 15000.0,
+        "Ayam Geprek Hp+Nasi Putih": 15000.0,
+        "Cappucino": 15000.0,
+        "Wartel+Jeruk Juice": 15000.0,
+        "Wartel+Nanas Juice": 15000.0,
+        "Latte Art": 15000.0
+      },
+      "total_unique_products": 44
+    },
+    "customer_analysis": {
+      "total_customers": 435,
+      "avg_transactions_per_customer": 1.1402298850574712,
+      "avg_spending_per_customer": 33965.51724137931,
+      "customer_segments": {
+        "Low Value": 217,
+        "Medium Value": 130,
+        "High Value": 88
+      },
+      "top_customers": {
+        "CUST400": 100000,
+        "CUST213": 90000,
+        "CUST267": 81000,
+        "CUST127": 71000,
+        "CUST225": 71000,
+        "CUST211": 71000,
+        "CUST309": 68000,
+        "CUST092": 66000,
+        "CUST239": 66000,
+        "CUST110": 66000,
+        "CUST068": 66000,
+        "CUST330": 66000,
+        "CUST271": 66000,
+        "CUST169": 66000,
+        "CUST180": 66000,
+        "CUST425": 66000,
+        "CUST372": 66000,
+        "CUST289": 65000,
+        "CUST250": 64000,
+        "CUST222": 64000
+      },
+      "customer_stats": {
+        "max_transactions": 2,
+        "min_transactions": 1,
+        "max_spending": 100000.0,
+        "min_spending": 10000.0
+      }
+    },
+    "time_analysis": {
+      "daily_sales": [
+        {
+          "Date": "2024-01-02",
+          "Daily_Revenue": 98000,
+          "Daily_Transactions": 5,
+          "Daily_Quantity": 9
+        },
+        {
+          "Date": "2024-01-03",
+          "Daily_Revenue": 110000,
+          "Daily_Transactions": 6,
+          "Daily_Quantity": 11
+        },
+        {
+          "Date": "2024-01-04",
+          "Daily_Revenue": 182000,
+          "Daily_Transactions": 7,
+          "Daily_Quantity": 15
+        },
+        {
+          "Date": "2024-01-05",
+          "Daily_Revenue": 243000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-01-06",
+          "Daily_Revenue": 214000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 17
+        },
+        {
+          "Date": "2024-01-07",
+          "Daily_Revenue": 220000,
+          "Daily_Transactions": 7,
+          "Daily_Quantity": 17
+        },
+        {
+          "Date": "2024-01-08",
+          "Daily_Revenue": 238000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-09",
+          "Daily_Revenue": 202000,
+          "Daily_Transactions": 7,
+          "Daily_Quantity": 17
+        },
+        {
+          "Date": "2024-01-10",
+          "Daily_Revenue": 240000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-01-11",
+          "Daily_Revenue": 235000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-12",
+          "Daily_Revenue": 239000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 21
+        },
+        {
+          "Date": "2024-01-13",
+          "Daily_Revenue": 233000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-14",
+          "Daily_Revenue": 222000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-15",
+          "Daily_Revenue": 206000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-16",
+          "Daily_Revenue": 244000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-17",
+          "Daily_Revenue": 222000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-18",
+          "Daily_Revenue": 237000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 21
+        },
+        {
+          "Date": "2024-01-19",
+          "Daily_Revenue": 235000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-20",
+          "Daily_Revenue": 217000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 17
+        },
+        {
+          "Date": "2024-01-21",
+          "Daily_Revenue": 234000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-22",
+          "Daily_Revenue": 228000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-23",
+          "Daily_Revenue": 237000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-01-24",
+          "Daily_Revenue": 225000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-25",
+          "Daily_Revenue": 230000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-26",
+          "Daily_Revenue": 229000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-27",
+          "Daily_Revenue": 232000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-28",
+          "Daily_Revenue": 262000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 21
+        },
+        {
+          "Date": "2024-01-29",
+          "Daily_Revenue": 230000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-01-30",
+          "Daily_Revenue": 214000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 18
+        },
+        {
+          "Date": "2024-01-31",
+          "Daily_Revenue": 239000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-01",
+          "Daily_Revenue": 230000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-02",
+          "Daily_Revenue": 290000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 23
+        },
+        {
+          "Date": "2024-02-03",
+          "Daily_Revenue": 255000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-02-04",
+          "Daily_Revenue": 232000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-05",
+          "Daily_Revenue": 254000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 21
+        },
+        {
+          "Date": "2024-02-06",
+          "Daily_Revenue": 235000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-07",
+          "Daily_Revenue": 262000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-02-08",
+          "Daily_Revenue": 229000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-09",
+          "Daily_Revenue": 255000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-10",
+          "Daily_Revenue": 270000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 23
+        },
+        {
+          "Date": "2024-02-11",
+          "Daily_Revenue": 248000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-12",
+          "Daily_Revenue": 241000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-13",
+          "Daily_Revenue": 282000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 25
+        },
+        {
+          "Date": "2024-02-14",
+          "Daily_Revenue": 221000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-15",
+          "Daily_Revenue": 268000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-02-16",
+          "Daily_Revenue": 239000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-17",
+          "Daily_Revenue": 234000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-18",
+          "Daily_Revenue": 98000,
+          "Daily_Transactions": 4,
+          "Daily_Quantity": 8
+        },
+        {
+          "Date": "2024-02-19",
+          "Daily_Revenue": 263000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-02-20",
+          "Daily_Revenue": 231000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-21",
+          "Daily_Revenue": 236000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-22",
+          "Daily_Revenue": 241000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-23",
+          "Daily_Revenue": 258000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-02-24",
+          "Daily_Revenue": 248000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-25",
+          "Daily_Revenue": 231000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-26",
+          "Daily_Revenue": 244000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-02-27",
+          "Daily_Revenue": 227000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-02-28",
+          "Daily_Revenue": 275000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-02-29",
+          "Daily_Revenue": 271000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-03-01",
+          "Daily_Revenue": 242000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 20
+        },
+        {
+          "Date": "2024-03-02",
+          "Daily_Revenue": 231000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-03-03",
+          "Daily_Revenue": 270000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 22
+        },
+        {
+          "Date": "2024-03-04",
+          "Daily_Revenue": 229000,
+          "Daily_Transactions": 8,
+          "Daily_Quantity": 19
+        },
+        {
+          "Date": "2024-03-05",
+          "Daily_Revenue": 138000,
+          "Daily_Transactions": 4,
+          "Daily_Quantity": 11
+        }
+      ],
+      "monthly_sales": [
+        {
+          "Month_Year": "2024-01",
+          "Total_Per_Item": 6597000,
+          "ID_Transaksi": 232,
+          "Quantity": 542
+        },
+        {
+          "Month_Year": "2024-02",
+          "Total_Per_Item": 7068000,
+          "ID_Transaksi": 228,
+          "Quantity": 584
+        },
+        {
+          "Month_Year": "2024-03",
+          "Total_Per_Item": 1110000,
+          "ID_Transaksi": 36,
+          "Quantity": 91
+        }
+      ],
+      "dow_sales": [
+        {
+          "Day_of_Week": "Monday",
+          "Total_Per_Item": 2133000,
+          "ID_Transaksi": 72,
+          "Quantity": 176
+        },
+        {
+          "Day_of_Week": "Tuesday",
+          "Total_Per_Item": 2108000,
+          "ID_Transaksi": 72,
+          "Quantity": 176
+        },
+        {
+          "Day_of_Week": "Wednesday",
+          "Total_Per_Item": 2030000,
+          "ID_Transaksi": 70,
+          "Quantity": 169
+        },
+        {
+          "Day_of_Week": "Thursday",
+          "Total_Per_Item": 2123000,
+          "ID_Transaksi": 71,
+          "Quantity": 174
+        },
+        {
+          "Day_of_Week": "Friday",
+          "Total_Per_Item": 2230000,
+          "ID_Transaksi": 72,
+          "Quantity": 183
+        },
+        {
+          "Day_of_Week": "Saturday",
+          "Total_Per_Item": 2134000,
+          "ID_Transaksi": 72,
+          "Quantity": 175
+        },
+        {
+          "Day_of_Week": "Sunday",
+          "Total_Per_Item": 2017000,
+          "ID_Transaksi": 67,
+          "Quantity": 164
+        }
+      ],
+      "time_stats": {
+        "avg_daily_revenue": 230859.375,
+        "avg_daily_transactions": 7.75,
+        "best_day_revenue": 290000.0,
+        "worst_day_revenue": 98000.0,
+        "total_days": 64
+      }
+    }
+  },
+  "basket_preparation": {
+    "basket_statistics": {
+      "total_transactions": 496,
+      "total_products": 44,
+      "avg_products_per_transaction": 1.8568548387096775,
+      "max_products_per_transaction": 2,
+      "min_products_per_transaction": 1,
+      "median_products_per_transaction": 2.0
+    },
+    "product_frequency": {
+      "Espresso": 125,
+      "Sanger": 124,
+      "Americano": 123,
+      "Cappucino": 35,
+      "Latte Art": 32,
+      "Black": 31,
+      "Iced Cappucino": 21,
+      "Ice Chocolate": 20,
+      "Tubruk": 19,
+      "Iced Long Black": 19,
+      "Hot Green Tea": 18,
+      "Iced Sanger": 18,
+      "Hot Tea": 18,
+      "Sirsak Juice": 16,
+      "Hot Chocolate": 16,
+      "Jeruk Juice": 16,
+      "Alpukat Juice": 16,
+      "Hot Milk": 15,
+      "Sanger Mini": 15,
+      "Nanas Juice": 15
+    },
+    "product_support": {
+      "Espresso": 0.25201612903225806,
+      "Sanger": 0.25,
+      "Americano": 0.24798387096774194,
+      "Cappucino": 0.07056451612903226,
+      "Latte Art": 0.06451612903225806,
+      "Black": 0.0625,
+      "Iced Cappucino": 0.04233870967741935,
+      "Ice Chocolate": 0.04032258064516129,
+      "Tubruk": 0.038306451612903226,
+      "Iced Long Black": 0.038306451612903226,
+      "Hot Green Tea": 0.036290322580645164,
+      "Iced Sanger": 0.036290322580645164,
+      "Hot Tea": 0.036290322580645164,
+      "Sirsak Juice": 0.03225806451612903,
+      "Hot Chocolate": 0.03225806451612903,
+      "Jeruk Juice": 0.03225806451612903,
+      "Alpukat Juice": 0.03225806451612903,
+      "Hot Milk": 0.03024193548387097,
+      "Sanger Mini": 0.03024193548387097,
+      "Nanas Juice": 0.03024193548387097
+    },
+    "basket_size_distribution": {
+      "1": 71,
+      "2": 425
+    },
+    "encoded_shape": [
+      496,
+      44
+    ],
+    "product_list": [
+      "Alpukat Juice",
+      "Americano",
+      "Ayam Geprek Hp+Nasi Goreng",
+      "Ayam Geprek Hp+Nasi Putih",
+      "Black",
+      "Cappucino",
+      "Espresso",
+      "Hitam Putih Caramel Latte",
+      "Hitam Putih Coffee Apel",
+      "Hitam Putih Coffee Aren",
+      "Hitam Putih Coffee Lemon",
+      "Hitam Putih Coffee Pandan",
+      "Hitam Putih Hazelnut Latte",
+      "Hitam Putih Vanilla Latte",
+      "Hot Chocolate",
+      "Hot Green Tea",
+      "Hot Lemon Tea",
+      "Hot Milk",
+      "Hot Milk Green Tea",
+      "Hot Tea",
+      "Ice Chocolate",
+      "Iced Cappucino",
+      "Iced Long Black",
+      "Iced Sanger",
+      "Indomie Goreng Telur",
+      "Indomie Kuah Telur",
+      "Indomie Nyemek Telur",
+      "Jeruk Juice",
+      "Kentang Goreng",
+      "Kue",
+      "Latte Art",
+      "Mangga Juice",
+      "Nanas Juice",
+      "Nugget Goreng",
+      "Sanger",
+      "Sanger Mini",
+      "Sirsak Juice",
+      "Terong Juice",
+      "Timun Juice",
+      "Tomat Juice",
+      "Tubruk",
+      "Wartel Juice",
+      "Wartel+Jeruk Juice",
+      "Wartel+Nanas Juice"
+    ]
+  },
+  "apriori_results": {
+    "algorithm_parameters": {
+      "min_support_used": 0.02,
+      "support_analysis": {
+        "0.01": {
+          "itemsets_count": 76,
+          "success": true
+        },
+        "0.02": {
+          "itemsets_count": 32,
+          "success": true
+        },
+        "0.03": {
+          "itemsets_count": 23,
+          "success": true
+        },
+        "0.05": {
+          "itemsets_count": 6,
+          "success": true
+        },
+        "0.1": {
+          "itemsets_count": 3,
+          "success": true
+        }
+      }
+    },
+    "results_summary": {
+      "total_frequent_itemsets": 32,
+      "itemsets_by_length": {
+        "1": 30,
+        "2": 2
+      },
+      "support_statistics": {
+        "mean": 0.05475050403225806,
+        "std": 0.0648508271902331,
+        "min": 0.020161290322580645,
+        "max": 0.25201612903225806
+      }
+    },
+    "top_itemsets": [
+      {
+        "itemsets_str": "Espresso",
+        "support": 0.25201612903225806,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Sanger",
+        "support": 0.25,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Americano",
+        "support": 0.24798387096774194,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Cappucino",
+        "support": 0.07056451612903226,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Latte Art",
+        "support": 0.06451612903225806,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Black",
+        "support": 0.0625,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Iced Cappucino",
+        "support": 0.04233870967741935,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Ice Chocolate",
+        "support": 0.04032258064516129,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Iced Long Black",
+        "support": 0.038306451612903226,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Tubruk",
+        "support": 0.038306451612903226,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Iced Sanger",
+        "support": 0.036290322580645164,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Hot Green Tea",
+        "support": 0.036290322580645164,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Hot Tea",
+        "support": 0.036290322580645164,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Jeruk Juice",
+        "support": 0.03225806451612903,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Alpukat Juice",
+        "support": 0.03225806451612903,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Hot Chocolate",
+        "support": 0.03225806451612903,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Sirsak Juice",
+        "support": 0.03225806451612903,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Sanger Mini",
+        "support": 0.03024193548387097,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Nugget Goreng",
+        "support": 0.03024193548387097,
+        "length": 1
+      },
+      {
+        "itemsets_str": "Hot Milk",
+        "support": 0.03024193548387097,
+        "length": 1
+      }
+    ],
+    "itemsets_by_category": {
+      "single_items": [
+        {
+          "itemsets_str": "Espresso",
+          "support": 0.25201612903225806
+        },
+        {
+          "itemsets_str": "Sanger",
+          "support": 0.25
+        },
+        {
+          "itemsets_str": "Americano",
+          "support": 0.24798387096774194
+        },
+        {
+          "itemsets_str": "Cappucino",
+          "support": 0.07056451612903226
+        },
+        {
+          "itemsets_str": "Latte Art",
+          "support": 0.06451612903225806
+        },
+        {
+          "itemsets_str": "Black",
+          "support": 0.0625
+        },
+        {
+          "itemsets_str": "Iced Cappucino",
+          "support": 0.04233870967741935
+        },
+        {
+          "itemsets_str": "Ice Chocolate",
+          "support": 0.04032258064516129
+        },
+        {
+          "itemsets_str": "Iced Long Black",
+          "support": 0.038306451612903226
+        },
+        {
+          "itemsets_str": "Tubruk",
+          "support": 0.038306451612903226
+        },
+        {
+          "itemsets_str": "Iced Sanger",
+          "support": 0.036290322580645164
+        },
+        {
+          "itemsets_str": "Hot Green Tea",
+          "support": 0.036290322580645164
+        },
+        {
+          "itemsets_str": "Hot Tea",
+          "support": 0.036290322580645164
+        },
+        {
+          "itemsets_str": "Jeruk Juice",
+          "support": 0.03225806451612903
+        },
+        {
+          "itemsets_str": "Alpukat Juice",
+          "support": 0.03225806451612903
+        }
+      ],
+      "pairs": [
+        {
+          "itemsets_str": "Hot Milk, Tubruk",
+          "support": 0.024193548387096774
+        },
+        {
+          "itemsets_str": "Black, Sanger Mini",
+          "support": 0.020161290322580645
+        }
+      ],
+      "larger_sets": []
+    }
+  },
+  "association_results": {
+    "generation_parameters": {
+      "min_confidence_used": 0.5,
+      "metric": "confidence"
+    },
+    "quality_metrics": {
+      "total_rules": 3,
+      "high_confidence_rules": 1,
+      "high_lift_rules": 3,
+      "strong_rules": 3,
+      "avg_confidence": 0.6994152046783625,
+      "avg_lift": 17.478362573099414,
+      "avg_conviction": 3.417722734254992,
+      "avg_support": 0.022849462365591395
+    },
+    "rules_by_category": {
+      "top_by_confidence": [
+        {
+          "rule_str": "Hot Milk → Tubruk",
+          "confidence": 0.8,
+          "lift": 20.884,
+          "support": 0.024,
+          "conviction": 4.808
+        },
+        {
+          "rule_str": "Sanger Mini → Black",
+          "confidence": 0.667,
+          "lift": 10.667,
+          "support": 0.02,
+          "conviction": 2.812
+        },
+        {
+          "rule_str": "Tubruk → Hot Milk",
+          "confidence": 0.632,
+          "lift": 20.884,
+          "support": 0.024,
+          "conviction": 2.632
+        }
+      ],
+      "top_by_lift": [
+        {
+          "rule_str": "Hot Milk → Tubruk",
+          "lift": 20.884,
+          "confidence": 0.8,
+          "support": 0.024,
+          "conviction": 4.808
+        },
+        {
+          "rule_str": "Tubruk → Hot Milk",
+          "lift": 20.884,
+          "confidence": 0.632,
+          "support": 0.024,
+          "conviction": 2.632
+        },
+        {
+          "rule_str": "Sanger Mini → Black",
+          "lift": 10.667,
+          "confidence": 0.667,
+          "support": 0.02,
+          "conviction": 2.812
+        }
+      ],
+      "strongest_rules": [
+        {
+          "rule_str": "Hot Milk → Tubruk",
+          "confidence": 0.8,
+          "lift": 20.884,
+          "support": 0.024,
+          "conviction": 4.808
+        },
+        {
+          "rule_str": "Tubruk → Hot Milk",
+          "confidence": 0.632,
+          "lift": 20.884,
+          "support": 0.024,
+          "conviction": 2.632
+        },
+        {
+          "rule_str": "Sanger Mini → Black",
+          "confidence": 0.667,
+          "lift": 10.667,
+          "support": 0.02,
+          "conviction": 2.812
+        }
+      ]
+    },
+    "rules_statistics": {
+      "confidence_distribution": {
+        "mean": 0.6994152046783625,
+        "std": 0.08885810485718164,
+        "min": 0.631578947368421,
+        "max": 0.7999999999999999
+      },
+      "lift_distribution": {
+        "mean": 17.478362573099414,
+        "std": 5.899101697825228,
+        "min": 10.666666666666666,
+        "max": 20.884210526315787
+      }
+    }
+  },
+  "evaluation_metrics": {
+    "coverage": {
+      "transaction_coverage": 100.0,
+      "item_coverage": 68.18181818181817,
+      "covered_transactions": 496,
+      "total_transactions": 496,
+      "frequent_items_count": 30,
+      "total_items_count": 44
+    },
+    "support_distribution": {
+      "min_support": 0.020161290322580645,
+      "max_support": 0.25201612903225806,
+      "mean_support": 0.05475050403225806,
+      "median_support": 0.03225806451612903,
+      "std_support": 0.0648508271902331
+    },
+    "rules_quality": {
+      "total_rules": 3,
+      "high_confidence_rules": 1,
+      "good_lift_rules": 3,
+      "excellent_lift_rules": 3,
+      "actionable_rules": 3,
+      "avg_confidence": 0.6994152046783625,
+      "avg_lift": 17.478362573099414,
+      "avg_conviction": 3.417722734254992
+    },
+    "performance": {
+      "overall_score": 90,
+      "coverage_score": 30,
+      "diversity_score": 10,
+      "rules_quality_score": 50,
+      "grade": "A",
+      "interpretation": "Excellent - Model sangat baik untuk implementasi bisnis"
+    },
+    "improvement_recommendations": [
+      "Consider data preprocessing to enable larger itemset discovery"
+    ],
+    "statistical_significance": {
+      "t_statistic": 4.838255494505495,
+      "p_value": 0.04016311093082985,
+      "is_significant": true,
+      "null_hypothesis": "Lift = 1 (no association)",
+      "alternative_hypothesis": "Lift ≠ 1 (significant association)"
+    }
+  },
+  "prediction_components": {
+    "test_results": [
+      {
+        "basket": [
+          "Espresso"
+        ],
+        "recommendations": []
+      },
+      {
+        "basket": [
+          "Sanger"
+        ],
+        "recommendations": []
+      },
+      {
+        "basket": [
+          "Americano"
+        ],
+        "recommendations": []
+      }
+    ],
+    "available_products": [
+      "Alpukat Juice",
+      "Americano",
+      "Ayam Geprek Hp+Nasi Goreng",
+      "Ayam Geprek Hp+Nasi Putih",
+      "Black",
+      "Cappucino",
+      "Espresso",
+      "Hitam Putih Caramel Latte",
+      "Hitam Putih Coffee Apel",
+      "Hitam Putih Coffee Aren",
+      "Hitam Putih Coffee Lemon",
+      "Hitam Putih Coffee Pandan",
+      "Hitam Putih Hazelnut Latte",
+      "Hitam Putih Vanilla Latte",
+      "Hot Chocolate",
+      "Hot Green Tea",
+      "Hot Lemon Tea",
+      "Hot Milk",
+      "Hot Milk Green Tea",
+      "Hot Tea",
+      "Ice Chocolate",
+      "Iced Cappucino",
+      "Iced Long Black",
+      "Iced Sanger",
+      "Indomie Goreng Telur",
+      "Indomie Kuah Telur",
+      "Indomie Nyemek Telur",
+      "Jeruk Juice",
+      "Kentang Goreng",
+      "Kue",
+      "Latte Art",
+      "Mangga Juice",
+      "Nanas Juice",
+      "Nugget Goreng",
+      "Sanger",
+      "Sanger Mini",
+      "Sirsak Juice",
+      "Terong Juice",
+      "Timun Juice",
+      "Tomat Juice",
+      "Tubruk",
+      "Wartel Juice",
+      "Wartel+Jeruk Juice",
+      "Wartel+Nanas Juice"
+    ],
+    "prediction_methods": [
+      "rules",
+      "itemsets",
+      "comprehensive"
+    ],
+    "test_baskets_used": [
+      [
+        "Espresso"
+      ],
+      [
+        "Sanger"
+      ],
+      [
+        "Americano"
+      ]
+    ],
+    "prediction_statistics": {
+      "total_tests_run": 3,
+      "avg_recommendations_per_basket": 0.0
+    },
+    "function_info": {
+      "predict_products": "Function available globally - takes basket and returns recommendations",
+      "display_recommendations": "Function available globally - displays recommendations formatted",
+      "comprehensive_recommendation": "Function available globally - hybrid recommendation system"
+    }
+  },
+  "business_insights": {
+    "insights": [
+      {
+        "category": "Product Performance",
+        "insight": "Top 5 produk terlaris: Espresso, Sanger, Americano dan lainnya. Fokuskan inventory dan marketing pada produk-produk ini.",
+        "data": {
+          "top_products": [
+            "Espresso",
+            "Sanger",
+            "Americano",
+            "Cappucino",
+            "Latte Art"
+          ],
+          "total_products": 44
+        },
+        "impact": "High"
+      },
+      {
+        "category": "Customer Behavior",
+        "insight": "Rata-rata 1.1 transaksi per customer dengan spending Rp 33,966. Hanya 20.2% adalah high-value customers.",
+        "data": {
+          "Low Value": 217,
+          "Medium Value": 130,
+          "High Value": 88
+        },
+        "impact": "High"
+      },
+      {
+        "category": "Market Basket",
+        "insight": "Ditemukan 32 frequent itemsets dengan rata-rata 1.9 item per transaksi. Ada potensi besar untuk cross-selling.",
+        "data": {
+          "total_itemsets": 32,
+          "min_support": 0.02,
+          "avg_basket_size": 1.8568548387096775
+        },
+        "impact": "High"
+      },
+      {
+        "category": "Association Rules",
+        "insight": "Teridentifikasi 3 association rules dengan 3 rules berkualitas tinggi. Rules ini dapat langsung diimplementasikan untuk recommendation system.",
+        "data": {
+          "total_rules": 3,
+          "strong_rules": 3,
+          "avg_confidence": 0.6994152046783625,
+          "avg_lift": 17.478362573099414
+        },
+        "impact": "High"
+      },
+      {
+        "category": "Model Performance",
+        "insight": "Model mendapat grade A dengan score 90.0/100. Excellent - Model sangat baik untuk implementasi bisnis",
+        "data": {
+          "overall_score": 90,
+          "coverage_score": 30,
+          "diversity_score": 10,
+          "rules_quality_score": 50,
+          "grade": "A",
+          "interpretation": "Excellent - Model sangat baik untuk implementasi bisnis"
+        },
+        "impact": "Medium"
+      }
+    ],
+    "recommendations": [
+      {
+        "title": "Implementasi Cross-selling Strategy",
+        "description": "Gunakan frequent itemsets untuk membuat bundle produk dan meningkatkan penjualan silang. Prioritaskan itemsets dengan support tinggi.",
+        "impact": "High",
+        "effort": "Medium",
+        "category": "Revenue Enhancement",
+        "implementation_steps": [
+          "Identifikasi top 10 frequent itemsets",
+          "Buat bundle pricing strategy",
+          "Train staff untuk cross-selling",
+          "Monitor conversion rates"
+        ]
+      },
+      {
+        "title": "Deploy Recommendation System",
+        "description": "Implementasikan sistem rekomendasi real-time berdasarkan association rules untuk meningkatkan customer experience dan sales.",
+        "impact": "High",
+        "effort": "High",
+        "category": "Digital Transformation",
+        "implementation_steps": [
+          "Setup prediction API",
+          "Integrate dengan POS system",
+          "Train staff menggunakan recommendations",
+          "A/B test effectiveness"
+        ]
+      },
+      {
+        "title": "Monitor Market Basket KPIs",
+        "description": "Establish monitoring system untuk track key metrics dan measure success dari implementation.",
+        "impact": "Medium",
+        "effort": "Low",
+        "category": "Analytics & Monitoring",
+        "implementation_steps": [
+          "Setup dashboard untuk KPI tracking",
+          "Define target values untuk setiap metric",
+          "Schedule regular review meetings",
+          "Create action plans berdasarkan trends"
+        ]
+      },
+      {
+        "title": "Develop Customer Loyalty Program",
+        "description": "Hanya 20.2% adalah high-value customers. Implementasikan loyalty program untuk increase customer lifetime value.",
+        "impact": "High",
+        "effort": "High",
+        "category": "Customer Retention",
+        "implementation_steps": [
+          "Design tiered loyalty program",
+          "Set up points/rewards system",
+          "Create targeted promotions",
+          "Measure retention improvement"
+        ]
+      },
+      {
+        "title": "Increase Average Basket Size",
+        "description": "Current average basket size adalah 1.9 items. Implement strategies untuk encourage larger purchases.",
+        "impact": "Medium",
+        "effort": "Medium",
+        "category": "Sales Enhancement",
+        "implementation_steps": [
+          "Create minimum purchase promotions",
+          "Implement \"frequently bought together\" displays",
+          "Train staff untuk suggestive selling",
+          "Track basket size improvements"
+        ]
+      }
+    ],
+    "kpis_to_monitor": [
+      {
+        "name": "Average Basket Size",
+        "current_value": 1.8568548387096775,
+        "target_improvement": "15%",
+        "measurement_frequency": "Daily"
+      },
+      {
+        "name": "Cross-sell Conversion Rate",
+        "current_value": "TBD",
+        "target_improvement": "10%",
+        "measurement_frequency": "Weekly"
+      },
+      {
+        "name": "Customer Lifetime Value",
+        "current_value": 33965.51724137931,
+        "target_improvement": "20%",
+        "measurement_frequency": "Monthly"
+      },
+      {
+        "name": "Recommendation Acceptance Rate",
+        "current_value": "TBD",
+        "target_improvement": "25%",
+        "measurement_frequency": "Daily"
+      },
+      {
+        "name": "Revenue per Transaction",
+        "current_value": "TBD",
+        "target_improvement": "12%",
+        "measurement_frequency": "Daily"
+      }
+    ],
+    "key_metrics": {
+      "total_transactions": 496,
+      "total_products": 44,
+      "frequent_itemsets_count": 32,
+      "association_rules_count": 3,
+      "model_performance_score": 90,
+      "avg_basket_size": 1.8568548387096775
+    },
+    "executive_summary": "Market Basket Analysis mengidentifikasi 32 frequent itemsets dan 3 association rules untuk Hitam Putih Café Arabica Gayo, menghasilkan 5 rekomendasi strategis untuk implementasi bisnis.",
+    "priority_actions": [
+      "Implementasi cross-selling strategy berdasarkan frequent itemsets",
+      "Deploy recommendation system untuk real-time suggestions",
+      "Setup KPI monitoring dashboard",
+      "Develop customer loyalty program"
+    ]
+  },
+  "visualization_data": {
+    "overview_metrics": {
+      "labels": [
+        "Transactions",
+        "Customers",
+        "Products",
+        "Revenue (K)"
+      ],
+      "values": [
+        496,
+        435,
+        44,
+        14775.0
+      ],
+      "colors": [
+        "#FF6B6B",
+        "#4ECDC4",
+        "#45B7D1",
+        "#96CEB4"
+      ]
+    },
+    "product_analysis": {
+      "top_products_quantity": {
+        "labels": [
+          "Espresso",
+          "Sanger",
+          "Americano",
+          "Cappucino",
+          "Latte Art",
+          "Black",
+          "Hot Green Tea",
+          "Ice Chocolate",
+          "Iced Cappucino",
+          "Tubruk",
+          "Hot Tea",
+          "Iced Long Black",
+          "Nugget Goreng",
+          "Iced Sanger",
+          "Hot Chocolate"
+        ],
+        "values": [
+          218,
+          216,
+          209,
+          37,
+          34,
+          31,
+          22,
+          21,
+          21,
+          20,
+          20,
+          19,
+          18,
+          18,
+          17
+        ],
+        "chart_type": "horizontal_bar"
+      },
+      "top_products_revenue": {
+        "labels": [
+          "Sanger",
+          "Americano",
+          "Espresso",
+          "Cappucino",
+          "Latte Art",
+          "Black",
+          "Ice Chocolate",
+          "Iced Cappucino",
+          "Iced Long Black",
+          "Iced Sanger",
+          "Alpukat Juice",
+          "Jeruk Juice",
+          "Timun Juice",
+          "Hot Green Tea",
+          "Nugget Goreng"
+        ],
+        "values": [
+          2592000,
+          2508000,
+          2180000,
+          555000,
+          510000,
+          372000,
+          315000,
+          315000,
+          285000,
+          270000,
+          221000,
+          221000,
+          221000,
+          220000,
+          216000
+        ],
+        "chart_type": "horizontal_bar"
+      },
+      "product_distribution": {
+        "labels": [
+          "Espresso",
+          "Sanger",
+          "Americano",
+          "Cappucino",
+          "Latte Art",
+          "Black",
+          "Hot Green Tea",
+          "Ice Chocolate",
+          "Iced Cappucino",
+          "Tubruk"
+        ],
+        "values": [
+          218,
+          216,
+          209,
+          37,
+          34,
+          31,
+          22,
+          21,
+          21,
+          20
+        ],
+        "chart_type": "pie"
+      }
+    },
+    "customer_analysis": {
+      "customer_segments": {
+        "labels": [
+          "Low Value",
+          "Medium Value",
+          "High Value"
+        ],
+        "values": [
+          217,
+          130,
+          88
+        ],
+        "chart_type": "pie"
+      },
+      "top_customers": {
+        "labels": [
+          "CUST400",
+          "CUST213",
+          "CUST267",
+          "CUST127",
+          "CUST225",
+          "CUST211",
+          "CUST309",
+          "CUST092",
+          "CUST239",
+          "CUST110",
+          "CUST068",
+          "CUST330",
+          "CUST271",
+          "CUST169",
+          "CUST180",
+          "CUST425",
+          "CUST372",
+          "CUST289",
+          "CUST250",
+          "CUST222"
+        ],
+        "values": [
+          100000,
+          90000,
+          81000,
+          71000,
+          71000,
+          71000,
+          68000,
+          66000,
+          66000,
+          66000,
+          66000,
+          66000,
+          66000,
+          66000,
+          66000,
+          66000,
+          66000,
+          65000,
+          64000,
+          64000
+        ],
+        "chart_type": "bar"
+      }
+    },
+    "basket_analysis": {
+      "basket_size_distribution": {
+        "labels": [
+          "1",
+          "2"
+        ],
+        "values": [
+          71,
+          425
+        ],
+        "chart_type": "bar"
+      },
+      "product_frequency": {
+        "labels": [
+          "Espresso",
+          "Sanger",
+          "Americano",
+          "Cappucino",
+          "Latte Art",
+          "Black",
+          "Iced Cappucino",
+          "Ice Chocolate",
+          "Tubruk",
+          "Iced Long Black",
+          "Hot Green Tea",
+          "Iced Sanger",
+          "Hot Tea",
+          "Sirsak Juice",
+          "Hot Chocolate",
+          "Jeruk Juice",
+          "Alpukat Juice",
+          "Hot Milk",
+          "Sanger Mini",
+          "Nanas Juice"
+        ],
+        "values": [
+          125,
+          124,
+          123,
+          35,
+          32,
+          31,
+          21,
+          20,
+          19,
+          19,
+          18,
+          18,
+          18,
+          16,
+          16,
+          16,
+          16,
+          15,
+          15,
+          15
+        ],
+        "chart_type": "horizontal_bar"
+      },
+      "product_support": {
+        "labels": [
+          "Espresso",
+          "Sanger",
+          "Americano",
+          "Cappucino",
+          "Latte Art",
+          "Black",
+          "Iced Cappucino",
+          "Ice Chocolate",
+          "Tubruk",
+          "Iced Long Black",
+          "Hot Green Tea",
+          "Iced Sanger",
+          "Hot Tea",
+          "Sirsak Juice",
+          "Hot Chocolate",
+          "Jeruk Juice",
+          "Alpukat Juice",
+          "Hot Milk",
+          "Sanger Mini",
+          "Nanas Juice"
+        ],
+        "values": [
+          0.25201612903225806,
+          0.25,
+          0.24798387096774194,
+          0.07056451612903226,
+          0.06451612903225806,
+          0.0625,
+          0.04233870967741935,
+          0.04032258064516129,
+          0.038306451612903226,
+          0.038306451612903226,
+          0.036290322580645164,
+          0.036290322580645164,
+          0.036290322580645164,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03024193548387097,
+          0.03024193548387097,
+          0.03024193548387097
+        ],
+        "chart_type": "horizontal_bar"
+      }
+    },
+    "apriori_analysis": {
+      "itemset_lengths": {
+        "labels": [
+          "1",
+          "2"
+        ],
+        "values": [
+          30,
+          2
+        ],
+        "chart_type": "bar"
+      },
+      "top_itemsets": {
+        "labels": [
+          "Espresso",
+          "Sanger",
+          "Americano",
+          "Cappucino",
+          "Latte Art",
+          "Black",
+          "Iced Cappucino",
+          "Ice Chocolate",
+          "Iced Long Black",
+          "Tubruk",
+          "Iced Sanger",
+          "Hot Green Tea",
+          "Hot Tea",
+          "Jeruk Juice",
+          "Alpukat Juice",
+          "Hot Chocolate",
+          "Sirsak Juice",
+          "Sanger Mini",
+          "Nugget Goreng",
+          "Hot Milk"
+        ],
+        "values": [
+          0.25201612903225806,
+          0.25,
+          0.24798387096774194,
+          0.07056451612903226,
+          0.06451612903225806,
+          0.0625,
+          0.04233870967741935,
+          0.04032258064516129,
+          0.038306451612903226,
+          0.038306451612903226,
+          0.036290322580645164,
+          0.036290322580645164,
+          0.036290322580645164,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03024193548387097,
+          0.03024193548387097,
+          0.03024193548387097
+        ],
+        "chart_type": "horizontal_bar"
+      },
+      "support_distribution": {
+        "data": [
+          0.25201612903225806,
+          0.25,
+          0.24798387096774194,
+          0.07056451612903226,
+          0.06451612903225806,
+          0.0625,
+          0.04233870967741935,
+          0.04032258064516129,
+          0.038306451612903226,
+          0.038306451612903226,
+          0.036290322580645164,
+          0.036290322580645164,
+          0.036290322580645164,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03225806451612903,
+          0.03024193548387097,
+          0.03024193548387097,
+          0.03024193548387097
+        ],
+        "chart_type": "histogram"
+      }
+    },
+    "rules_analysis": {
+      "top_rules_confidence": {
+        "labels": [
+          "Hot Milk → Tubruk",
+          "Sanger Mini → Black",
+          "Tubruk → Hot Milk"
+        ],
+        "values": [
+          0.8,
+          0.667,
+          0.632
+        ],
+        "chart_type": "horizontal_bar"
+      },
+      "top_rules_lift": {
+        "labels": [
+          "Hot Milk → Tubruk",
+          "Tubruk → Hot Milk",
+          "Sanger Mini → Black"
+        ],
+        "values": [
+          20.884,
+          20.884,
+          10.667
+        ],
+        "chart_type": "horizontal_bar"
+      },
+      "confidence_vs_lift": {
+        "confidence": [
+          0.8,
+          0.667,
+          0.632
+        ],
+        "lift": [
+          20.884,
+          10.667,
+          20.884
+        ],
+        "support": [
+          0.024,
+          0.02,
+          0.024
+        ],
+        "labels": [
+          "Hot Milk → Tubruk",
+          "Sanger Mini → Black",
+          "Tubruk → Hot Milk"
+        ],
+        "chart_type": "scatter"
+      }
+    },
+    "time_analysis": {
+      "daily_revenue": {
+        "labels": [
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05",
+          "2024-01-06",
+          "2024-01-07",
+          "2024-01-08",
+          "2024-01-09",
+          "2024-01-10",
+          "2024-01-11",
+          "2024-01-12",
+          "2024-01-13",
+          "2024-01-14",
+          "2024-01-15",
+          "2024-01-16",
+          "2024-01-17",
+          "2024-01-18",
+          "2024-01-19",
+          "2024-01-20",
+          "2024-01-21",
+          "2024-01-22",
+          "2024-01-23",
+          "2024-01-24",
+          "2024-01-25",
+          "2024-01-26",
+          "2024-01-27",
+          "2024-01-28",
+          "2024-01-29",
+          "2024-01-30",
+          "2024-01-31",
+          "2024-02-01",
+          "2024-02-02",
+          "2024-02-03",
+          "2024-02-04",
+          "2024-02-05",
+          "2024-02-06",
+          "2024-02-07",
+          "2024-02-08",
+          "2024-02-09",
+          "2024-02-10",
+          "2024-02-11",
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20",
+          "2024-02-21",
+          "2024-02-22",
+          "2024-02-23",
+          "2024-02-24",
+          "2024-02-25",
+          "2024-02-26",
+          "2024-02-27",
+          "2024-02-28",
+          "2024-02-29",
+          "2024-03-01",
+          "2024-03-02",
+          "2024-03-03",
+          "2024-03-04",
+          "2024-03-05"
+        ],
+        "values": [
+          98000,
+          110000,
+          182000,
+          243000,
+          214000,
+          220000,
+          238000,
+          202000,
+          240000,
+          235000,
+          239000,
+          233000,
+          222000,
+          206000,
+          244000,
+          222000,
+          237000,
+          235000,
+          217000,
+          234000,
+          228000,
+          237000,
+          225000,
+          230000,
+          229000,
+          232000,
+          262000,
+          230000,
+          214000,
+          239000,
+          230000,
+          290000,
+          255000,
+          232000,
+          254000,
+          235000,
+          262000,
+          229000,
+          255000,
+          270000,
+          248000,
+          241000,
+          282000,
+          221000,
+          268000,
+          239000,
+          234000,
+          98000,
+          263000,
+          231000,
+          236000,
+          241000,
+          258000,
+          248000,
+          231000,
+          244000,
+          227000,
+          275000,
+          271000,
+          242000,
+          231000,
+          270000,
+          229000,
+          138000
+        ],
+        "chart_type": "line"
+      },
+      "dow_sales": {
+        "labels": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "values": [
+          2133000,
+          2108000,
+          2030000,
+          2123000,
+          2230000,
+          2134000,
+          2017000
+        ],
+        "chart_type": "bar"
+      }
+    }
+  }
+}

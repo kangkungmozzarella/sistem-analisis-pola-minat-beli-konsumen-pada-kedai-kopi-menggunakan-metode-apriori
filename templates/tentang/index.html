@@ -1,0 +1,405 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Tentang - Market Basket Analysis{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+    <div class="col-lg-12">
+        <!-- Hero Section -->
+        <div class="card border-0 shadow-sm mb-5">
+            <div class="card-body text-center py-5">
+                <div class="mb-4">
+                    <i class="ph ph-shopping-basket text-primary" style="font-size: 4rem;"></i>
+                </div>
+                <h1 class="display-5 fw-bold text-primary mb-3">Market Basket Analysis</h1>
+                <p class="lead text-muted mb-4">
+                    PENERAPAN ALGORITMA APRIORI DALAM MENGANALISIS POLA MINAT BELI KONSUMEN 
+                    DI HITAM PUTIH CAFÉ ARABICA GAYO
+                </p>
+                <div class="d-flex justify-content-center align-items-center gap-4 text-muted flex-wrap">
+                    <span><i class="ph ph-coffee me-2"></i>Café Arabica Gayo</span>
+                    <span><i class="ph ph-calendar me-2"></i>Data Transaksi 2024</span>
+                    <span><i class="ph ph-chart-line me-2"></i>Data Mining</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latar Belakang & Tujuan -->
+        <div class="row gy-4 mb-5">
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="ph ph-book-open me-2"></i>Tentang Penelitian</h4>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="text-primary">Latar Belakang:</h6>
+                        <p class="mb-3">
+                            Penelitian ini menganalisis pola pembelian konsumen di Hitam Putih Café Arabica Gayo 
+                            menggunakan algoritma Apriori untuk menemukan frequent itemsets dan association rules. 
+                            Dengan data transaksi yang kompleks, diperlukan analisis mendalam untuk memahami hubungan 
+                            antar produk dan mengoptimalkan strategi penjualan café.
+                        </p>
+                        
+                        <h6 class="text-success">Tujuan Penelitian:</h6>
+                        <ul class="mb-3">
+                            <li>Mengidentifikasi frequent itemsets dalam pola pembelian konsumen</li>
+                            <li>Menemukan association rules dengan confidence dan lift tinggi</li>
+                            <li>Memberikan rekomendasi cross-selling dan bundling produk</li>
+                            <li>Mengoptimalkan strategi inventory dan marketing café</li>
+                        </ul>
+
+                        <h6 class="text-info">Metodologi:</h6>
+                        <p class="mb-0">
+                            Dataset terdiri dari <strong>transaksi café</strong> yang dikumpulkan dari sistem POS 
+                            Hitam Putih Café Arabica Gayo. Analisis menggunakan algoritma Apriori untuk menemukan 
+                            pola pembelian dengan minimum support dan confidence yang optimal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100 bg-light">
+                    <div class="card-body text-center">
+                        <h5 class="card-title mb-4">Hasil Penelitian</h5>
+                        
+                        <div class="mb-3">
+                            <h3 class="text-primary">32</h3>
+                            <small class="text-muted">Frequent Itemsets</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h3 class="text-warning">3</h3>
+                            <small class="text-muted">Association Rules</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h3 class="text-info">0.02</h3>
+                            <small class="text-muted">Minimum Support</small>
+                        </div>
+                        
+                        <div class="mb-0">
+                            <h3 class="text-success">496</h3>
+                            <small class="text-muted">Total Transaksi</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algoritma yang Digunakan -->
+        <div class="row gy-4 mb-5">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="ph ph-sitemap me-2"></i>Algoritma Apriori</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">
+                            <strong>Algoritma Apriori</strong> adalah metode untuk menemukan frequent itemsets 
+                            dan association rules dalam dataset transaksi. Menggunakan prinsip "jika suatu itemset 
+                            frequent, maka semua subset-nya juga frequent".
+                        </p>
+                        <h6 class="text-primary">Parameter yang Digunakan:</h6>
+                        <ul class="mb-3">
+                            <li><strong>Minimum Support:</strong> 0.02 (2%)</li>
+                            <li><strong>Frequent Itemsets:</strong> 32 items</li>
+                            <li><strong>Max Itemset Length:</strong> Hingga 3 produk</li>
+                            <li><strong>Total Products:</strong> 44 unique items</li>
+                        </ul>
+                        <div class="bg-light p-3 rounded">
+                            <strong>Output:</strong> Frequent itemsets yang menunjukkan kombinasi produk 
+                            yang sering dibeli bersamaan oleh konsumen
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="ph ph-link me-2"></i>Association Rules</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">
+                            <strong>Association Rules</strong> menunjukkan hubungan "jika membeli A maka akan 
+                            membeli B" dengan metrik confidence dan lift untuk mengukur kekuatan aturan.
+                        </p>
+                        <h6 class="text-warning">Hasil Association Rules:</h6>
+                        <ul class="mb-3">
+                            <li><strong>Total Rules:</strong> 3</li>
+                            <li><strong>Avg Confidence:</strong> 69.9%</li>
+                            <li><strong>Avg Lift:</strong> 17.48</li>
+                            <li><strong>Strong Rules:</strong> 1</li>
+                        </ul>
+                        <div class="bg-light p-3 rounded">
+                            <strong>Aplikasi:</strong> Rekomendasi produk, cross-selling strategy, 
+                            dan optimasi layout produk di café
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dataset Overview -->
+        <div class="row gy-4 mb-5">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="ph ph-database me-2"></i>Dataset Overview</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="text-success">Data Transaksi Café:</h6>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="bg-info bg-opacity-10 rounded p-2">
+                                    <h5 class="text-info mb-1">496</h5>
+                                    <small>Total Transaksi</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-primary bg-opacity-10 rounded p-2">
+                                    <h5 class="text-primary mb-1">300+</h5>
+                                    <small>Customer</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="bg-success bg-opacity-10 rounded p-2">
+                                    <h5 class="text-success mb-1">44</h5>
+                                    <small>Produk Unik</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h6 class="text-info">Kategori Produk:</h6>
+                        <ul class="mb-0">
+                            <li><strong>Coffee:</strong> Espresso, Americano, Cappuccino, Latte</li>
+                            <li><strong>Non-Coffee:</strong> Hot Chocolate, Tea, Juice</li>
+                            <li><strong>Food & Snack:</strong> Pastry, Sandwich, Cake</li>
+                            <li><strong>Specialty:</strong> Signature drinks café</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="ph ph-chart-bar me-2"></i>Market Basket Metrics</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">
+                            <strong>Market Basket Analysis</strong> mengukur pola pembelian konsumen melalui 
+                            berbagai metrik untuk memahami behavior dan preferensi pelanggan café.
+                        </p>
+                        
+                        <h6 class="text-secondary">Key Metrics:</h6>
+                        <ul class="mb-3">
+                            <li><strong>Avg Basket Size:</strong> 1.86 items</li>
+                            <li><strong>Max Basket Size:</strong> 2 items</li>
+                            <li><strong>Total Revenue:</strong> Rp 15,000,000</li>
+                            <li><strong>Avg Transaction:</strong> Rp 30,000</li>
+                        </ul>
+                        
+                        <div class="bg-light p-3 rounded">
+                            <strong>Analysis Period:</strong> Januari - Maret 2024
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preprocessing & Metodologi -->
+        <div class="row gy-4 mb-5">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header" style="background: linear-gradient(135deg, #6c757d, #495057);">
+                        <h5 class="mb-0 text-white"><i class="ph ph-gear me-2"></i>Data Preprocessing</h5>
+                    </div>
+                    <div class="card-body">
+                        <ol class="mb-3">
+                            <li><strong>Data Cleaning:</strong> Remove duplicates, validate transactions</li>
+                            <li><strong>Data Transformation:</strong> Convert to transaction basket format</li>
+                            <li><strong>Product Standardization:</strong> Normalize product names</li>
+                            <li><strong>Transaction Encoding:</strong> Binary matrix untuk Apriori</li>
+                        </ol>
+                        
+                        <h6 class="text-primary">Cleaning Statistics:</h6>
+                        <ul class="small mb-3">
+                            <li>Original records: <strong>500+</strong></li>
+                            <li>Duplicates removed: <strong>0</strong></li>
+                            <li>Invalid entries: <strong>4</strong></li>
+                            <li>Final dataset: <strong>496 transactions</strong></li>
+                        </ul>
+                        
+                        <div class="bg-light p-3 rounded">
+                            <strong>Tools:</strong> Pandas, NumPy untuk data manipulation
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header" style="background: linear-gradient(135deg, #8B4513, #5D4037);">
+                        <h5 class="mb-0 text-white"><i class="ph ph-code me-2"></i>Implementation Technology</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <h6 class="text-warning">Core Analysis:</h6>
+                                <ul class="list-unstyled small">
+                                    <li>• MLxtend (Apriori)</li>
+                                    <li>• Pandas 1.5.3</li>
+                                    <li>• NumPy 1.24.3</li>
+                                    <li>• Scikit-learn</li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                <h6 class="text-warning">Web Interface:</h6>
+                                <ul class="list-unstyled small">
+                                    <li>• Flask 2.3.3</li>
+                                    <li>• Bootstrap 5</li>
+                                    <li>• Plotly 5.15.0</li>
+                                    <li>• MySQL Database</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6 class="text-warning">Visualization:</h6>
+                        <ul class="list-unstyled small mb-0">
+                            <li>• Interactive charts dengan Plotly</li>
+                            <li>• Frequent itemsets visualization</li>
+                            <li>• Association rules network</li>
+                            <li>• Business insights dashboard</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hasil & Kesimpulan -->
+        <div class="row gy-4 mb-5">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header" style="background: linear-gradient(45deg, #8B4513, #D2691E);">
+                        <h5 class="mb-0 text-white"><i class="ph ph-trophy me-2"></i>Kesimpulan & Business Impact</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <h6 class="text-success">Key Findings:</h6>
+                                <ul class="mb-3">
+                                    <li><strong>32 frequent itemsets ditemukan</strong> untuk optimasi cross-selling</li>
+                                    <li><strong>3 association rules</strong> dengan confidence tinggi untuk rekomendasi</li>
+                                    <li><strong>Pola pembelian konsumen</strong> café yang dapat diprediksi</li>
+                                    <li><strong>Produk coffee dominan</strong> dalam frequent itemsets</li>
+                                    <li><strong>Bundling opportunities</strong> untuk meningkatkan revenue</li>
+                                </ul>
+                                
+                                <h6 class="text-primary">Business Recommendations:</h6>
+                                <ul class="mb-0">
+                                    <li>Implementasi <strong>cross-selling strategy</strong> berdasarkan rules</li>
+                                    <li>Buat <strong>product bundling</strong> dari frequent itemsets</li>
+                                    <li>Optimasi <strong>inventory management</strong> produk populer</li>
+                                    <li>Layout <strong>product placement</strong> berdasarkan association</li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-6">
+                                <h6 class="text-info">Kontribusi Penelitian:</h6>
+                                <p class="small mb-3">
+                                    <strong>Akademik:</strong> Memberikan studi empiris penerapan algoritma Apriori 
+                                    dalam industri café untuk menganalisis pola pembelian konsumen dan menghasilkan 
+                                    insights bisnis yang actionable.
+                                </p>
+                                
+                                <p class="small mb-3">
+                                    <strong>Praktis:</strong> Menghasilkan sistem analisis yang dapat membantu 
+                                    Hitam Putih Café dalam pengambilan keputusan strategis, optimasi menu, 
+                                    dan peningkatan customer experience.
+                                </p>
+                                
+                                <p class="small mb-0">
+                                    <strong>Teknologi:</strong> Menyediakan dashboard interaktif untuk monitoring 
+                                    pola pembelian real-time yang dapat diadaptasi untuk bisnis café atau 
+                                    retail lainnya.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="row gy-4">
+            <div class="col-lg-12">
+                <div class="card border-0 bg-light">
+                    <div class="card-body text-center py-4">
+                        <h5 class="text-primary mb-3">Market Basket Analysis - Hitam Putih Café Arabica Gayo</h5>
+                        <p class="text-muted mb-3">
+                            Penelitian ini berhasil menganalisis pola minat beli konsumen menggunakan algoritma Apriori 
+                            untuk menemukan frequent itemsets dan association rules yang dapat digunakan untuk 
+                            mengoptimalkan strategi penjualan dan meningkatkan customer satisfaction di café.
+                        </p>
+                        <div class="d-flex justify-content-center gap-4 text-muted flex-wrap">
+                            <span><i class="ph ph-database me-2"></i>496 Transaksi</span>
+                            <span><i class="ph ph-sitemap me-2"></i>32 Frequent Itemsets</span>
+                            <span><i class="ph ph-link me-2"></i>3 Association Rules</span>
+                            <span><i class="ph ph-coffee me-2"></i>Café Arabica Gayo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    border-radius: 15px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    border: none;
+    font-weight: 600;
+}
+
+.card-body {
+    border-radius: 0 0 15px 15px;
+}
+
+.text-primary {
+    color: #8B4513 !important;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .display-5 {
+        font-size: 2rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .d-flex.gap-4 {
+        flex-direction: column;
+        gap: 1rem !important;
+        align-items: center !important;
+    }
+}
+</style>
+
+{% endblock %}

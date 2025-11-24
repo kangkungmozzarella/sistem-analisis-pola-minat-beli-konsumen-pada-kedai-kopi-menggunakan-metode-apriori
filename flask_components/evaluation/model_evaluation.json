@@ -1,0 +1,45 @@
+{
+  "coverage": {
+    "transaction_coverage": 100.0,
+    "item_coverage": 68.18181818181817,
+    "covered_transactions": 496,
+    "total_transactions": 496,
+    "frequent_items_count": 30,
+    "total_items_count": 44
+  },
+  "support_distribution": {
+    "min_support": 0.020161290322580645,
+    "max_support": 0.25201612903225806,
+    "mean_support": 0.05475050403225806,
+    "median_support": 0.03225806451612903,
+    "std_support": 0.0648508271902331
+  },
+  "rules_quality": {
+    "total_rules": 3,
+    "high_confidence_rules": 1,
+    "good_lift_rules": 3,
+    "excellent_lift_rules": 3,
+    "actionable_rules": 3,
+    "avg_confidence": 0.6994152046783625,
+    "avg_lift": 17.478362573099414,
+    "avg_conviction": 3.417722734254992
+  },
+  "performance": {
+    "overall_score": 90,
+    "coverage_score": 30,
+    "diversity_score": 10,
+    "rules_quality_score": 50,
+    "grade": "A",
+    "interpretation": "Excellent - Model sangat baik untuk implementasi bisnis"
+  },
+  "improvement_recommendations": [
+    "Consider data preprocessing to enable larger itemset discovery"
+  ],
+  "statistical_significance": {
+    "t_statistic": 4.838255494505495,
+    "p_value": 0.04016311093082985,
+    "is_significant": true,
+    "null_hypothesis": "Lift = 1 (no association)",
+    "alternative_hypothesis": "Lift ≠ 1 (significant association)"
+  }
+}

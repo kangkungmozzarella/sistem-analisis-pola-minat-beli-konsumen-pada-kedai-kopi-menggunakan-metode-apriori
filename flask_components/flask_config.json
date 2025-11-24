@@ -1,0 +1,96 @@
+{
+  "app_settings": {
+    "title": "Market Basket Analysis Dashboard",
+    "subtitle": "Hitam Putih Café Arabica Gayo",
+    "description": "Analisis Pola Minat Beli Konsumen menggunakan Algoritma Apriori",
+    "theme_color": "#FF6B6B",
+    "version": "1.0.0"
+  },
+  "navigation": [
+    {
+      "name": "Dashboard",
+      "route": "/",
+      "icon": "fas fa-tachometer-alt",
+      "description": "Overview dan key metrics"
+    },
+    {
+      "name": "Data Overview",
+      "route": "/data",
+      "icon": "fas fa-database",
+      "description": "Dataset information dan basic statistics"
+    },
+    {
+      "name": "Product Analysis",
+      "route": "/products",
+      "icon": "fas fa-coffee",
+      "description": "Analisis performa produk"
+    },
+    {
+      "name": "Customer Analysis",
+      "route": "/customers",
+      "icon": "fas fa-users",
+      "description": "Segmentasi dan behavior customer"
+    },
+    {
+      "name": "Market Basket",
+      "route": "/basket",
+      "icon": "fas fa-shopping-basket",
+      "description": "Analisis pola pembelian"
+    },
+    {
+      "name": "Apriori Results",
+      "route": "/apriori",
+      "icon": "fas fa-sitemap",
+      "description": "Frequent itemsets results"
+    },
+    {
+      "name": "Association Rules",
+      "route": "/rules",
+      "icon": "fas fa-link",
+      "description": "Rules dan confidence metrics"
+    },
+    {
+      "name": "Predictions",
+      "route": "/predict",
+      "icon": "fas fa-magic",
+      "description": "Real-time recommendation system"
+    },
+    {
+      "name": "Business Insights",
+      "route": "/insights",
+      "icon": "fas fa-lightbulb",
+      "description": "Strategic recommendations"
+    },
+    {
+      "name": "Model Evaluation",
+      "route": "/evaluation",
+      "icon": "fas fa-chart-bar",
+      "description": "Performance metrics dan evaluation"
+    }
+  ],
+  "file_paths": {
+    "main_data": "flask_components/flask_data_package.json",
+    "models": "flask_components/models/",
+    "data": "flask_components/data/",
+    "results": "flask_components/results/",
+    "evaluation": "flask_components/evaluation/",
+    "visualizations": "flask_components/visualizations/"
+  },
+  "api_endpoints": {
+    "predict": "/api/predict",
+    "data": "/api/data",
+    "metrics": "/api/metrics"
+  },
+  "chart_settings": {
+    "default_colors": [
+      "#FF6B6B",
+      "#4ECDC4",
+      "#45B7D1",
+      "#96CEB4",
+      "#FFEAA7"
+    ],
+    "chart_height": 500,
+    "responsive": true,
+    "animation": true
+  }
+}

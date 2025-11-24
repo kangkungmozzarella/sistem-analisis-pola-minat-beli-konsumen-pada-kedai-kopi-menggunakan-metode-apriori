@@ -1,0 +1,587 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}{{ title }} - Market Basket Analysis{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+    <div class="col-lg-12">
+        <!-- Page Title -->
+        <div class="card mb-8">
+            <div class="card-body">
+                <h3 class="mb-0">
+                    <i class="ph ph-coffee me-2"></i>Menu Café Hitam Putih
+                </h3>
+                <p class="text-gray-600">Kelola menu produk Hitam Putih Café Arabica Gayo untuk analisis Market Basket</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card coffee-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-coffee" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.coffee or 0 }}</h4>
+                        <small>Coffee</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card specialty-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-star" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.specialty or 0 }}</h4>
+                        <small>Specialty</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card non-coffee-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-tea-bag" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.non_coffee or 0 }}</h4>
+                        <small>Non-Coffee</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card food-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-hamburger" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.food or 0 }}</h4>
+                        <small>Food & Snack</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card juice-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-wine" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.juice or 0 }}</h4>
+                        <small>Juice</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card bg-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-chart-bar" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.total or 0 }}</h4>
+                        <small>Total Menu</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter & Actions -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label for="searchInput" class="form-label">
+                    <i class="ph ph-magnifying-glass me-1"></i>Cari Menu:
+                </label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Cari nama produk..." onkeyup="searchTable()">
+            </div>
+            <div class="col-md-4">
+                <label for="categoryFilter" class="form-label">
+                    <i class="ph ph-funnel me-1"></i>Filter Kategori:
+                </label>
+                <select id="categoryFilter" class="form-select" onchange="filterByCategory()">
+                    <option value="">Semua Kategori</option>
+                    <option value="COFFEE">Coffee</option>
+                    <option value="HITAM_PUTIH_NEW_ERA">Hitam Putih Specialty</option>
+                    <option value="NON_COFFEE">Non-Coffee</option>
+                    <option value="FOOD_SNACK">Food & Snack</option>
+                    <option value="JUICE">Juice</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#addMenuModal">
+                    <i class="ph ph-plus me-2"></i>Tambah Menu
+                </button>
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#uploadMenuModal">
+                    <i class="ph ph-upload me-2"></i>Upload CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabel Menu -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="menuTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center">Kategori</th>
+                                <th class="text-center">Nama Produk</th>
+                                <th class="text-center">Harga</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if menus %}
+                                {% for menu in menus %}
+                                <tr>
+                                    <td class="text-center">
+                                        <span class="badge category-badge category-{{ (menu.kategori or menu['kategori']).lower().replace('_', '-') }}">
+                                            {{ menu.kategori or menu['kategori'] }}
+                                        </span>
+                                    </td>
+                                    <td>{{ menu.nama_produk or menu['nama_produk'] }}</td>
+                                    <td class="text-center">
+                                        <strong>Rp {{ "{:,}".format(menu.harga or menu['harga']) }}</strong>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge {% if (menu.status or menu['status']) == 'aktif' %}bg-success{% else %}bg-secondary{% endif %}">
+                                            {{ (menu.status or menu['status']).title() }}
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-sm btn-warning me-1" onclick="editMenu({{ menu.id_menu or menu['id_menu'] }}, '{{ menu.nama_produk or menu['nama_produk'] }}', '{{ menu.kategori or menu['kategori'] }}', {{ menu.harga or menu['harga'] }}, '{{ menu.status or menu['status'] }}')">
+                                            <i class="ph ph-pencil"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-danger" onclick="deleteMenu({{ menu.id_menu or menu['id_menu'] }}, '{{ menu.nama_produk or menu['nama_produk'] }}')">
+                                            <i class="ph ph-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <div class="text-center">
+                                            <i class="ph ph-coffee" style="font-size: 4rem; opacity: 0.3;"></i>
+                                            <h5 class="text-muted mt-3">Tidak ada data menu</h5>
+                                            <p class="text-muted">Silakan tambah menu atau upload file CSV</p>
+                                            <button type="button" class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#addMenuModal">
+                                                <i class="ph ph-plus me-2"></i>Tambah Menu
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                {% if menus and menus|length > 0 %}
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center" id="pagination">
+                        <!-- Pagination akan di-generate oleh JavaScript -->
+                    </ul>
+                </nav>
+                {% endif %}
+                
+                <!-- Info Total Data -->
+                {% if menus %}
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        <i class="ph ph-info me-1"></i>Total: <span id="totalRecords">{{ menus|length }}</span> menu | 
+                        Menampilkan <span id="showingStart">1</span>-<span id="showingEnd">10</span>
+                    </small>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-success">{{ stats.coffee or 0 }} Coffee</span>
+                        <span class="badge bg-warning">{{ stats.specialty or 0 }} Specialty</span>
+                        <span class="badge bg-info">{{ stats.food or 0 }} Food</span>
+                        <span class="badge bg-secondary">{{ stats.juice or 0 }} Juice</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah/Edit Menu -->
+<div class="modal fade" id="addMenuModal" tabindex="-1" aria-labelledby="addMenuModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addMenuModalLabel">
+                    <i class="ph ph-plus me-2"></i>Tambah Menu Baru
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="menuForm" action="{{ url_for('menu_add') }}" method="POST">
+                <input type="hidden" id="menuId" name="id_menu">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-tag me-1"></i>Kategori
+                        </label>
+                        <select name="kategori" id="kategori" class="form-select" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="COFFEE">Coffee</option>
+                            <option value="HITAM_PUTIH_NEW_ERA">Hitam Putih Specialty</option>
+                            <option value="NON_COFFEE">Non-Coffee</option>
+                            <option value="FOOD_SNACK">Food & Snack</option>
+                            <option value="JUICE">Juice</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-coffee me-1"></i>Nama Produk
+                        </label>
+                        <input type="text" name="nama_produk" id="namaProduk" class="form-control" placeholder="Masukkan nama produk" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-currency-circle-dollar me-1"></i>Harga (Rp)
+                        </label>
+                        <input type="number" name="harga" id="harga" class="form-control" placeholder="0" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-toggle-left me-1"></i>Status
+                        </label>
+                        <select name="status" id="status" class="form-select" required>
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Non-Aktif</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-note me-1"></i>Deskripsi (Opsional)
+                        </label>
+                        <textarea name="deskripsi" id="deskripsi" class="form-control" rows="2" placeholder="Deskripsi produk..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="ph ph-x me-1"></i>Batal
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="ph ph-check me-1"></i><span id="submitText">Simpan Menu</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Upload CSV -->
+<div class="modal fade" id="uploadMenuModal" tabindex="-1" aria-labelledby="uploadMenuModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="uploadMenuModalLabel">
+                    <i class="ph ph-upload me-2"></i>Upload Menu CSV
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('menu_upload') }}" method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-file-csv me-1"></i>Pilih File CSV
+                        </label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="ph ph-info me-2"></i>
+                        <strong>Format CSV yang dibutuhkan:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li><strong>Kategori</strong> - Kategori produk</li>
+                            <li><strong>Nama_Produk</strong> - Nama produk</li>
+                            <li><strong>Harga</strong> - Harga dalam Rupiah</li>
+                        </ul>
+                        <small class="text-muted">Data akan diproses untuk analisis Market Basket Analysis</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="ph ph-x me-1"></i>Batal
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="ph ph-upload me-1"></i>Upload Menu
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.coffee-primary {
+    background: linear-gradient(135deg, #8B4513, #5D4037);
+}
+
+.specialty-primary {
+    background: linear-gradient(135deg, #D2691E, #CD853F);
+}
+
+.non-coffee-primary {
+    background: linear-gradient(135deg, #4CAF50, #388E3C);
+}
+
+.food-primary {
+    background: linear-gradient(135deg, #FF9800, #F57C00);
+}
+
+.juice-primary {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #8B4513, #5D4037) !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(139, 69, 19, 0.05);
+}
+
+.category-badge {
+    font-size: 0.75rem;
+    padding: 0.3em 0.6em;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.category-coffee { background: #8B4513; color: white; }
+.category-hitam-putih-new-era { background: #D2691E; color: white; }
+.category-non-coffee { background: #4CAF50; color: white; }
+.category-food-snack { background: #FF9800; color: white; }
+.category-juice { background: #2196F3; color: white; }
+
+.badge {
+    font-size: 0.8rem;
+    padding: 0.5em 0.8em;
+    border-radius: 12px;
+}
+
+.modal-header {
+    border-radius: 15px 15px 0 0;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+.pagination .page-link {
+    border-radius: 8px;
+    margin: 0 2px;
+    color: #8B4513;
+    border: 1px solid #dee2e6;
+}
+
+.pagination .page-link:hover {
+    background-color: #8B4513;
+    color: white;
+    border-color: #8B4513;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #8B4513;
+    border-color: #8B4513;
+}
+</style>
+
+<!-- JavaScript untuk Pagination, Search, dan CRUD -->
+<script>
+let currentPage = 1;
+const rowsPerPage = 10;
+let allRows = [];
+let filteredRows = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializePagination();
+});
+
+function initializePagination() {
+    const table = document.getElementById('menuTable');
+    const tbody = table.querySelector('tbody');
+    allRows = Array.from(tbody.querySelectorAll('tr')).filter(row => !row.querySelector('td[colspan]'));
+    filteredRows = [...allRows];
+    
+    if (allRows.length > 0) {
+        renderTable();
+        renderPagination();
+    }
+}
+
+function renderTable() {
+    const table = document.getElementById('menuTable');
+    const tbody = table.querySelector('tbody');
+    
+    // Clear tbody
+    tbody.innerHTML = '';
+    
+    if (filteredRows.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-5">
+                    <div class="text-center">
+                        <i class="ph ph-magnifying-glass" style="font-size: 3rem; opacity: 0.3;"></i>
+                        <h5 class="text-muted mt-3">Tidak ada data yang ditemukan</h5>
+                        <p class="text-muted">Coba ubah kata kunci pencarian atau filter</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        document.getElementById('pagination').innerHTML = '';
+        updateShowingInfo(0, 0, 0);
+        return;
+    }
+    
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    const rowsToShow = filteredRows.slice(start, end);
+    
+    rowsToShow.forEach(row => {
+        tbody.appendChild(row.cloneNode(true));
+    });
+    
+    updateShowingInfo(start + 1, Math.min(end, filteredRows.length), filteredRows.length);
+}
+
+function renderPagination() {
+    const pagination = document.getElementById('pagination');
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+    
+    if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+    }
+    
+    let paginationHTML = '';
+    
+    // Previous button
+    paginationHTML += `
+        <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">
+                <i class="ph ph-caret-left"></i>
+            </a>
+        </li>
+    `;
+    
+    // Page numbers
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, currentPage + 2);
+    
+    for (let i = startPage; i <= endPage; i++) {
+        paginationHTML += `
+            <li class="page-item ${i === currentPage ? 'active' : ''}">
+                <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+            </li>
+        `;
+    }
+    
+    // Next button
+    paginationHTML += `
+        <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">
+                <i class="ph ph-caret-right"></i>
+            </a>
+        </li>
+    `;
+    
+    pagination.innerHTML = paginationHTML;
+}
+
+function changePage(page) {
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+    if (page < 1 || page > totalPages) return;
+    
+    currentPage = page;
+    renderTable();
+    renderPagination();
+}
+
+function updateShowingInfo(start, end, total) {
+    document.getElementById('showingStart').textContent = start;
+    document.getElementById('showingEnd').textContent = end;
+    document.getElementById('totalRecords').textContent = total;
+}
+
+function searchTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const categoryFilter = document.getElementById("categoryFilter").value;
+    
+    filteredRows = allRows.filter(row => {
+        const namaProdukCell = row.children[2]; // Kolom nama produk
+        const kategoriCell = row.children[1]; // Kolom kategori
+        
+        const namaProdukText = namaProdukCell.textContent || namaProdukCell.innerText;
+        const kategoriText = kategoriCell.textContent || kategoriCell.innerText;
+        
+        const matchSearch = filter === '' || namaProdukText.toLowerCase().indexOf(filter) > -1;
+        const matchCategory = categoryFilter === '' || kategoriText.indexOf(categoryFilter) > -1;
+        
+        return matchSearch && matchCategory;
+    });
+    
+    currentPage = 1;
+    renderTable();
+    renderPagination();
+}
+
+function filterByCategory() {
+    searchTable(); // Reuse search function with category filter
+}
+
+function editMenu(id, nama, kategori, harga, status) {
+    document.getElementById('menuId').value = id;
+    document.getElementById('namaProduk').value = nama;
+    document.getElementById('kategori').value = kategori;
+    document.getElementById('harga').value = harga;
+    document.getElementById('status').value = status;
+    
+    document.getElementById('addMenuModalLabel').innerHTML = '<i class="ph ph-pencil me-2"></i>Edit Menu';
+    document.getElementById('submitText').textContent = 'Update Menu';
+    document.getElementById('menuForm').action = '{{ url_for("menu_update") }}';
+    
+    new bootstrap.Modal(document.getElementById('addMenuModal')).show();
+}
+
+function deleteMenu(id, nama) {
+    if (confirm(`Apakah Anda yakin ingin menghapus menu "${nama}"?`)) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{{ url_for("menu_delete") }}';
+        
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id_menu';
+        idInput.value = id;
+        
+        form.appendChild(idInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+
+// Reset form when modal is closed
+document.getElementById('addMenuModal').addEventListener('hidden.bs.modal', function () {
+    document.getElementById('menuForm').reset();
+    document.getElementById('menuId').value = '';
+    document.getElementById('addMenuModalLabel').innerHTML = '<i class="ph ph-plus me-2"></i>Tambah Menu Baru';
+    document.getElementById('submitText').textContent = 'Simpan Menu';
+    document.getElementById('menuForm').action = '{{ url_for("menu_add") }}';
+});
+
+// Prevent form submission on Enter in search box
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+    }
+});
+</script>
+{% endblock %}

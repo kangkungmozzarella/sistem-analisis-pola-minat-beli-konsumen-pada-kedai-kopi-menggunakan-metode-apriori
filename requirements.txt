@@ -1,0 +1,11 @@
+Flask
+numpy
+pandas
+pymysql
+pickle-mixin
+matplotlib
+plotly
+mlxtend
+scipy
+scikit-learn
+kaleido

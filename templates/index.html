@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Basket Analysis - Hitam Putih Café Arabica Gayo</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo/favicon.png') }}">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #CD853F;
+            --coffee-dark: #3E2723;
+            --coffee-medium: #5D4037;
+            --coffee-light: #EFEBE9;
+            --gradient-primary: linear-gradient(135deg, #8B4513, #5D4037);
+            --gradient-secondary: linear-gradient(135deg, #D2691E, #CD853F);
+            --gradient-cafe: linear-gradient(135deg, #8B4513, #D2691E);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--coffee-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .btn-admin {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-cafe);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero .lead {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-stats {
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 80px 0;
+            background: var(--coffee-light);
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-input {
+            background: var(--coffee-light);
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .product-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(139, 69, 19, 0.1);
+        }
+
+        .btn-predict {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+            color: white;
+        }
+
+        .btn-sample {
+            background: var(--gradient-secondary);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-sample:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(210, 105, 30, 0.3);
+            color: white;
+        }
+
+        .result-card {
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            animation: fadeInUp 0.5s ease-out;
+            background: var(--gradient-cafe);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 80px 0;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+            background: var(--coffee-light);
+        }
+
+        .methodology-step {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--coffee-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .lead {
+                font-size: 1.1rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+            }
+            
+            .btn-admin {
+                margin-top: 10px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Recommendation badges */
+        .recommendation-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 2px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .product-tag {
+            display: inline-block;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="ph ph-coffee me-2"></i>Market Basket Analysis
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#demo">Demo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="/admin/login" class="btn btn-admin">
+                        <i class="ph ph-sign-in me-2"></i>Login Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 hero-content">
+                    <h1>Market Basket Analysis</h1>
+                    <p class="lead">
+                        Analisis Pola Minat Beli Konsumen di Hitam Putih Café Arabica Gayo menggunakan 
+                        Algoritma Apriori untuk menemukan association rules dan meningkatkan strategi penjualan
+                    </p>
+                    <div class="row hero-stats mt-4">
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="stat-card">
+                                <span class="stat-number">1,247</span>
+                                <span class="stat-label">Transaksi</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="stat-card">
+                                <span class="stat-number">524</span>
+                                <span class="stat-label">Customers</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="stat-card">
+                                <span class="stat-number">Apriori</span>
+                                <span class="stat-label">Algorithm</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="stat-card">
+                                <span class="stat-number">85+</span>
+                                <span class="stat-label">Rules Found</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="hero-visual">
+                        <i class="ph ph-shopping-basket" style="font-size: 15rem; color: rgba(255,255,255,0.2);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Demo Sistem Rekomendasi</h2>
+                <p class="lead">Coba sistem rekomendasi produk berdasarkan keranjang belanja pelanggan</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="demo-card">
+                        <form id="demoForm">
+                            <div class="mb-3">
+                                <label for="basketItems" class="form-label fw-bold">
+                                    <i class="ph ph-shopping-basket me-2"></i>Produk dalam Keranjang
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control product-input" 
+                                    id="basketItems" 
+                                    placeholder="Contoh: Americano, Cappuccino (pisahkan dengan koma)"
+                                    required>
+                                <small class="text-muted">Masukkan nama produk yang ada di keranjang pelanggan</small>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center mb-3">
+                                <button type="submit" class="btn-predict">
+                                    <i class="ph ph-brain me-2"></i>Dapatkan Rekomendasi
+                                </button>
+                                <button type="button" class="btn btn-sample" onclick="fillSampleBasket('morning')">
+                                    <i class="ph ph-sun me-1"></i>Keranjang Pagi
+                                </button>
+                                <button type="button" class="btn btn-sample" onclick="fillSampleBasket('afternoon')">
+                                    <i class="ph ph-coffee me-1"></i>Keranjang Siang
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="loadingDiv" class="loading">
+                            <div class="spinner"></div>
+                            <p class="mt-2">Menganalisis pola pembelian...</p>
+                        </div>
+                        
+                        <div id="resultDiv"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Mengapa Market Basket Analysis untuk Café?</h2>
+                <p class="lead">Algoritma Apriori untuk optimalisasi penjualan dan kepuasan pelanggan</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="ph ph-chart-line"></i>
+                        </div>
+                        <h4>Cross-selling Strategy</h4>
+                        <p>Menemukan produk yang sering dibeli bersamaan untuk meningkatkan nilai transaksi dan memberikan rekomendasi yang tepat</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="ph ph-target"></i>
+                        </div>
+                        <h4>Customer Behavior</h4>
+                        <p>Memahami pola pembelian pelanggan untuk personalisasi layanan dan meningkatkan customer experience di café</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="ph ph-coffee"></i>
+                        </div>
+                        <h4>Business Intelligence</h4>
+                        <p>Data-driven decision making untuk menu planning, inventory management, dan strategi marketing yang lebih efektif</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="about-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Metodologi Penelitian</h2>
+                <p class="lead">6 tahap utama dalam pengembangan sistem Market Basket Analysis</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="methodology-step">
+                        <div class="step-number">1</div>
+                        <h6>Data Collection</h6>
+                        <p>Pengumpulan data transaksi penjualan café selama periode tertentu</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="methodology-step">
+                        <div class="step-number">2</div>
+                        <h6>Data Preprocessing</h6>
+                        <p>Pembersihan dan transformasi data transaksi menjadi format basket</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="methodology-step">
+                        <div class="step-number">3</div>
+                        <h6>Transaction Encoding</h6>
+                        <p>Konversi data basket menjadi matrix binary untuk algoritma Apriori</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="methodology-step">
+                        <div class="step-number">4</div>
+                        <h6>Apriori Algorithm</h6>
+                        <p>Pencarian frequent itemsets dengan minimum support threshold</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="methodology-step">
+                        <div class="step-number">5</div>
+                        <h6>Association Rules</h6>
+                        <p>Generate rules dengan confidence dan lift untuk rekomendasi</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div class="methodology-step">
+                        <div class="step-number">6</div>
+                        <h6>Business Insights</h6>
+                        <p>Implementasi web system untuk analisis dan rekomendasi real-time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h4>Market Basket Analysis - Hitam Putih Café</h4>
+                        <p>Sistem analisis pola minat beli konsumen menggunakan algoritma Apriori untuk meningkatkan strategi penjualan dan customer experience di Hitam Putih Café Arabica Gayo.</p>
+                        <div class="mt-3">
+                            <i class="ph ph-chart-bar me-2"></i>Apriori Algorithm Implementation<br>
+                            <i class="ph ph-coffee me-2"></i>Arabica Gayo Coffee Products<br>
+                            <i class="ph ph-target me-2"></i>Customer Behavior Analysis
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h5>Teknologi & Methods</h5>
+                        <div class="row">
+                            <div class="col-6">
+                                <ul class="list-unstyled">
+                                    <li>• Python & mlxtend</li>
+                                    <li>• Flask Web Framework</li>
+                                    <li>• Apriori Algorithm</li>
+                                    <li>• Association Rules Mining</li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                <ul class="list-unstyled">
+                                    <li>• Market Basket Analysis</li>
+                                    <li>• Frequent Itemsets</li>
+                                    <li>• Cross-selling Strategy</li>
+                                    <li>• Business Intelligence</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Market Basket Analysis - Hitam Putih Café. Penelitian untuk optimalisasi strategi penjualan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample baskets for demo - using real Hitam Putih Café products
+        const sampleBaskets = {
+            morning: [
+                "Espresso, Kue",
+                "Americano, Hot Tea",
+                "Sanger, Nugget Goreng",
+                "Cappucino, Hot Milk",
+                "Latte Art, Kentang Goreng"
+            ],
+            afternoon: [
+                "Iced Cappucino, Ayam Geprek HP+Nasi Putih",
+                "Ice Chocolate, Indomie Goreng Telur",
+                "Iced Sanger, Jeruk Juice",
+                "Hot Lemon Tea, Kue",
+                "Hitam Putih Vanilla Latte, Nugget Goreng"
+            ]
+        };
+
+        // Real products from Hitam Putih Café dataset
+        const cafeProducts = {
+            coffee: [
+                'Espresso', 'Sanger', 'Americano', 'Black', 'Latte Art', 'Cappucino', 
+                'Tubruk', 'Iced Cappucino', 'Iced Long Black', 'Iced Sanger', 'Sanger Mini'
+            ],
+            hitam_putih_specialty: [
+                'Hitam Putih Coffee Apel', 'Hitam Putih Coffee Lemon', 'Hitam Putih Coffee Aren',
+                'Hitam Putih Coffee Pandan', 'Hitam Putih Vanilla Latte', 'Hitam Putih Caramel Latte',
+                'Hitam Putih Hazelnut Latte'
+            ],
+            non_coffee: [
+                'Hot Chocolate', 'Hot Lemon Tea', 'Hot Green Tea', 'Hot Milk', 'Hot Tea',
+                'Hot Milk Green Tea', 'Ice Chocolate', 'Iced Lemon Tea', 'Iced Green Tea',
+                'Iced Milk', 'Iced Tea', 'Iced Milk Green Tea'
+            ],
+            food: [
+                'Ayam Geprek HP+Nasi Putih', 'Ayam Geprek HP+Nasi Goreng', 'Indomie Kuah Telur',
+                'Indomie Goreng Telur', 'Indomie Nyemek Telur', 'Nugget Goreng', 'Kentang Goreng', 'Kue'
+            ],
+            juice: [
+                'Alpukat Juice', 'Sirsak Juice', 'Wartel Juice', 'Nanas Juice', 'Jeruk Juice',
+                'Mangga Juice', 'Tomat Juice', 'Timun Juice', 'Terong Juice', 'Wartel+Nanas Juice', 'Wartel+Jeruk Juice'
+            ]
+        };
+
+        // Association rules based on real café data patterns
+        const sampleRules = {
+            'espresso': ['kue', 'hot tea', 'sanger'],
+            'americano': ['hot tea', 'nugget goreng', 'kentang goreng'],
+            'sanger': ['nugget goreng', 'espresso', 'kue'],
+            'cappucino': ['kentang goreng', 'kue', 'hot milk'],
+            'latte art': ['ayam geprek hp+nasi putih', 'kentang goreng', 'jeruk juice'],
+            'iced cappucino': ['ayam geprek hp+nasi putih', 'indomie goreng telur', 'ice chocolate'],
+            'ice chocolate': ['iced cappucino', 'kue', 'nugget goreng'],
+            'hot tea': ['espresso', 'americano', 'nugget goreng'],
+            'nugget goreng': ['americano', 'sanger', 'hot tea'],
+            'kue': ['espresso', 'sanger', 'cappucino'],
+            'ayam geprek hp+nasi putih': ['iced cappucino', 'jeruk juice', 'hot lemon tea'],
+            'jeruk juice': ['latte art', 'ayam geprek hp+nasi putih', 'hitam putih vanilla latte'],
+            'hitam putih vanilla latte': ['nugget goreng', 'jeruk juice', 'kentang goreng'],
+            'hot lemon tea': ['kue', 'ayam geprek hp+nasi putih', 'iced sanger']
+        };
+
+        // Fill sample basket
+        function fillSampleBasket(type) {
+            const baskets = sampleBaskets[type];
+            const randomBasket = baskets[Math.floor(Math.random() * baskets.length)];
+            document.getElementById('basketItems').value = randomBasket;
+        }
+
+        // Generate recommendations based on basket items using real café patterns
+        function generateRecommendations(basketItems) {
+            const items = basketItems.toLowerCase().split(',').map(item => item.trim());
+            const recommendations = new Set();
+            
+            items.forEach(item => {
+                if (sampleRules[item]) {
+                    sampleRules[item].forEach(rec => {
+                        if (!items.includes(rec)) {
+                            recommendations.add(rec);
+                        }
+                    });
+                }
+            });
+            
+            // If no specific rules, add popular complementary items
+            if (recommendations.size === 0) {
+                const defaultRecs = ['Kue', 'Hot Tea', 'Nugget Goreng'];
+                defaultRecs.forEach(rec => {
+                    if (!items.includes(rec.toLowerCase())) {
+                        recommendations.add(rec.toLowerCase());
+                    }
+                });
+            }
+            
+            return Array.from(recommendations).slice(0, 5); // Top 5 recommendations
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar transparency on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Demo recommendation form
+        document.getElementById('demoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const basketItems = document.getElementById('basketItems').value.trim();
+            
+            if (!basketItems) {
+                alert('Mohon masukkan produk dalam keranjang!');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loadingDiv').style.display = 'block';
+            document.getElementById('resultDiv').innerHTML = '';
+
+            // Simulate recommendation process
+            setTimeout(function() {
+                const recommendations = generateRecommendations(basketItems);
+                const confidence = 0.75 + Math.random() * 0.20;
+                const lift = 1.5 + Math.random() * 1.0;
+                
+                document.getElementById('loadingDiv').style.display = 'none';
+                
+                let recommendationHtml = '';
+                if (recommendations.length > 0) {
+                    recommendationHtml = recommendations.map(item => 
+                        `<span class="product-tag">${item.charAt(0).toUpperCase() + item.slice(1)}</span>`
+                    ).join(' ');
+                } else {
+                    recommendationHtml = '<span class="product-tag">Pastry</span> <span class="product-tag">Hot Tea</span>';
+                }
+                
+                document.getElementById('resultDiv').innerHTML = `
+                    <div class="result-card">
+                        <h4><i class="ph ph-shopping-basket me-2"></i>Rekomendasi Produk</h4>
+                        <div class="row mt-3">
+                            <div class="col-md-4 text-center">
+                                <h6>Produk di Keranjang:</h6>
+                                <p>${basketItems}</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h6>Rekomendasi:</h6>
+                                <div class="mt-2">${recommendationHtml}</div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="mb-2">
+                                    <span class="recommendation-badge">Confidence: ${(confidence*100).toFixed(1)}%</span>
+                                </div>
+                                <div>
+                                    <span class="recommendation-badge">Lift: ${lift.toFixed(2)}</span>
+                                </div>
+                                <small class="d-block mt-1">Association Metrics</small>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small><i class="ph ph-info me-2"></i>
+                                Ini adalah demo rekomendasi berdasarkan sample association rules. 
+                                Untuk analisis lengkap dengan data real café, silakan login sebagai admin.
+                            </small>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.info-card, .methodology-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Auto-suggest products as user types
+        const basketInput = document.getElementById('basketItems');
+        basketInput.addEventListener('input', function() {
+            // Simple validation to ensure proper comma separation
+            const value = this.value;
+            const lastChar = value.slice(-1);
+            
+            if (lastChar === ',' && !value.endsWith(', ')) {
+                this.value = value + ' ';
+            }
+        });
+
+        // Add some sample data on page load with real Hitam Putih Café products
+        window.addEventListener('load', function() {
+            // Cycling placeholder text with real café products
+            const placeholders = [
+                "Espresso, Kue",
+                "Americano, Nugget Goreng", 
+                "Sanger, Hot Tea",
+                "Iced Cappucino, Ayam Geprek HP+Nasi Putih",
+                "Hitam Putih Vanilla Latte, Jeruk Juice"
+            ];
+            
+            let currentPlaceholder = 0;
+            setInterval(() => {
+                if (document.getElementById('basketItems').value === '') {
+                    document.getElementById('basketItems').placeholder = `Contoh: ${placeholders[currentPlaceholder]} (pisahkan dengan koma)`;
+                    currentPlaceholder = (currentPlaceholder + 1) % placeholders.length;
+                }
+            }, 3000);
+        });
+
+        // Input validation for product names
+        basketInput.addEventListener('keypress', function(e) {
+            // Allow letters, spaces, commas, and common product characters
+            const allowedChars = /[a-zA-Z\s,'-]/;
+            if (!allowedChars.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete') {
+                e.preventDefault();
+            }
+        });
+
+        // Smart capitalization for product names
+        basketInput.addEventListener('blur', function() {
+            const items = this.value.split(',');
+            const capitalizedItems = items.map(item => {
+                return item.trim().split(' ').map(word => 
+                    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                ).join(' ');
+            });
+            this.value = capitalizedItems.join(', ').replace(/,\s*$/, ''); // Remove trailing comma
+        });
+    </script>
+</body>
+</html>

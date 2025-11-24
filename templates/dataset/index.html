@@ -1,0 +1,463 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}{{ title }} - Market Basket Analysis{% endblock %}
+
+{% block content %}
+<div class="row gy-4">
+    <div class="col-lg-12">
+        <!-- Page Title -->
+        <div class="card mb-8">
+            <div class="card-body">
+                <h3 class="mb-0">
+                    <i class="ph ph-database me-2"></i>Dataset Transaksi Café
+                </h3>
+                <p class="text-gray-600">Data transaksi penjualan Hitam Putih Café untuk analisis Market Basket</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card transaction-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-receipt" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.total_transactions or 0 }}</h4>
+                        <small>Total Transaksi</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card customer-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-users" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.unique_customers or 0 }}</h4>
+                        <small>Pelanggan Unik</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card product-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-coffee" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.unique_products or 0 }}</h4>
+                        <small>Produk Terjual</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card quantity-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-package" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.total_quantity or 0 }}</h4>
+                        <small>Total Item</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card revenue-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-currency-circle-dollar" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ "{:,}".format(stats.total_revenue or 0) }}</h4>
+                        <small>Total Revenue</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="card bg-primary">
+                    <div class="card-body text-center text-white">
+                        <i class="ph ph-chart-bar" style="font-size: 2rem;"></i>
+                        <h4 class="mt-2 mb-1">{{ stats.total_records or 0 }}</h4>
+                        <small>Total Records</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter & Actions -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label for="searchInput" class="form-label">
+                    <i class="ph ph-magnifying-glass me-1"></i>Cari Transaksi:
+                </label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Cari ID transaksi, customer, atau produk..." onkeyup="searchTable()">
+            </div>
+            <div class="col-md-4">
+                <label for="dateFilter" class="form-label">
+                    <i class="ph ph-calendar me-1"></i>Filter Tanggal:
+                </label>
+                <input type="date" id="dateFilter" class="form-control" onchange="filterByDate()">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#uploadDatasetModal">
+                    <i class="ph ph-upload me-2"></i>Upload Dataset CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabel Dataset -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="datasetTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center">Tanggal</th>
+                                <th class="text-center">ID Transaksi</th>
+                                <th class="text-center">ID Customer</th>
+                                <th class="text-center">Produk</th>
+                                <th class="text-center">Quantity</th>
+                                <th class="text-center">Harga Satuan</th>
+                                <th class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if datasets %}
+                                {% for data in datasets %}
+                                <tr>
+                                    <td class="text-center">{{ data.tanggal or data['tanggal'] }}</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info">{{ data.id_transaksi or data['id_transaksi'] }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary">{{ data.id_customer or data['id_customer'] }}</span>
+                                    </td>
+                                    <td>{{ data.produk or data['produk'] }}</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary">{{ data.quantity or data['quantity'] }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <strong>Rp {{ "{:,}".format(data.harga_satuan or data['harga_satuan']) }}</strong>
+                                    </td>
+                                    <td class="text-center">
+                                        <strong class="text-success">Rp {{ "{:,}".format(data.total_per_item or data['total_per_item']) }}</strong>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <div class="text-center">
+                                            <i class="ph ph-database" style="font-size: 4rem; opacity: 0.3;"></i>
+                                            <h5 class="text-muted mt-3">Tidak ada data transaksi</h5>
+                                            <p class="text-muted">Silakan upload file CSV dataset transaksi</p>
+                                            <button type="button" class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#uploadDatasetModal">
+                                                <i class="ph ph-upload me-2"></i>Upload Dataset
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                {% if datasets and datasets|length > 0 %}
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center" id="pagination">
+                        <!-- Pagination akan di-generate oleh JavaScript -->
+                    </ul>
+                </nav>
+                {% endif %}
+                
+                <!-- Info Total Data -->
+                {% if datasets %}
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        <i class="ph ph-info me-1"></i>Total: <span id="totalRecords">{{ datasets|length }}</span> records | 
+                        Menampilkan <span id="showingStart">1</span>-<span id="showingEnd">10</span>
+                    </small>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-info">{{ stats.total_transactions or 0 }} Transaksi</span>
+                        <span class="badge bg-secondary">{{ stats.unique_customers or 0 }} Customer</span>
+                        <span class="badge bg-success">Rp {{ "{:,}".format(stats.total_revenue or 0) }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Upload Dataset -->
+<div class="modal fade" id="uploadDatasetModal" tabindex="-1" aria-labelledby="uploadDatasetModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="uploadDatasetModalLabel">
+                    <i class="ph ph-upload me-2"></i>Upload Dataset Transaksi
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('dataset_upload') }}" method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="ph ph-file-csv me-1"></i>Pilih File CSV
+                        </label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="ph ph-info me-2"></i>
+                        <strong>Format CSV yang dibutuhkan:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li><strong>Tanggal</strong> - Tanggal transaksi (YYYY-MM-DD)</li>
+                            <li><strong>ID_Transaksi</strong> - ID unik transaksi</li>
+                            <li><strong>ID_Customer</strong> - ID pelanggan</li>
+                            <li><strong>Produk</strong> - Nama produk</li>
+                            <li><strong>Quantity</strong> - Jumlah item</li>
+                            <li><strong>Harga_Satuan</strong> - Harga per item</li>
+                            <li><strong>Total_Per_Item</strong> - Total harga item</li>
+                        </ul>
+                        <small class="text-muted">Data akan diproses untuk analisis Market Basket Analysis</small>
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="ph ph-warning me-2"></i>
+                        <strong>Perhatian:</strong> Upload dataset baru akan mengganti semua data transaksi yang ada. 
+                        Pastikan data sudah benar sebelum upload.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="ph ph-x me-1"></i>Batal
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="ph ph-upload me-1"></i>Upload Dataset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.transaction-primary {
+    background: linear-gradient(135deg, #8B4513, #5D4037);
+}
+
+.customer-primary {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+}
+
+.product-primary {
+    background: linear-gradient(135deg, #4CAF50, #388E3C);
+}
+
+.quantity-primary {
+    background: linear-gradient(135deg, #FF9800, #F57C00);
+}
+
+.revenue-primary {
+    background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #8B4513, #5D4037) !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(139, 69, 19, 0.05);
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding: 0.5em 0.8em;
+    border-radius: 12px;
+}
+
+.modal-header {
+    border-radius: 15px 15px 0 0;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+.pagination .page-link {
+    border-radius: 8px;
+    margin: 0 2px;
+    color: #8B4513;
+    border: 1px solid #dee2e6;
+}
+
+.pagination .page-link:hover {
+    background-color: #8B4513;
+    color: white;
+    border-color: #8B4513;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #8B4513;
+    border-color: #8B4513;
+}
+</style>
+
+<!-- JavaScript untuk Pagination dan Search -->
+<script>
+let currentPage = 1;
+const rowsPerPage = 15;
+let allRows = [];
+let filteredRows = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializePagination();
+});
+
+function initializePagination() {
+    const table = document.getElementById('datasetTable');
+    const tbody = table.querySelector('tbody');
+    allRows = Array.from(tbody.querySelectorAll('tr')).filter(row => !row.querySelector('td[colspan]'));
+    filteredRows = [...allRows];
+    
+    if (allRows.length > 0) {
+        renderTable();
+        renderPagination();
+    }
+}
+
+function renderTable() {
+    const table = document.getElementById('datasetTable');
+    const tbody = table.querySelector('tbody');
+    
+    // Clear tbody
+    tbody.innerHTML = '';
+    
+    if (filteredRows.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center py-5">
+                    <div class="text-center">
+                        <i class="ph ph-magnifying-glass" style="font-size: 3rem; opacity: 0.3;"></i>
+                        <h5 class="text-muted mt-3">Tidak ada data yang ditemukan</h5>
+                        <p class="text-muted">Coba ubah kata kunci pencarian atau filter tanggal</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        document.getElementById('pagination').innerHTML = '';
+        updateShowingInfo(0, 0, 0);
+        return;
+    }
+    
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    const rowsToShow = filteredRows.slice(start, end);
+    
+    rowsToShow.forEach(row => {
+        tbody.appendChild(row.cloneNode(true));
+    });
+    
+    updateShowingInfo(start + 1, Math.min(end, filteredRows.length), filteredRows.length);
+}
+
+function renderPagination() {
+    const pagination = document.getElementById('pagination');
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+    
+    if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+    }
+    
+    let paginationHTML = '';
+    
+    // Previous button
+    paginationHTML += `
+        <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">
+                <i class="ph ph-caret-left"></i>
+            </a>
+        </li>
+    `;
+    
+    // Page numbers
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, currentPage + 2);
+    
+    for (let i = startPage; i <= endPage; i++) {
+        paginationHTML += `
+            <li class="page-item ${i === currentPage ? 'active' : ''}">
+                <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+            </li>
+        `;
+    }
+    
+    // Next button
+    paginationHTML += `
+        <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">
+                <i class="ph ph-caret-right"></i>
+            </a>
+        </li>
+    `;
+    
+    pagination.innerHTML = paginationHTML;
+}
+
+function changePage(page) {
+    const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+    if (page < 1 || page > totalPages) return;
+    
+    currentPage = page;
+    renderTable();
+    renderPagination();
+}
+
+function updateShowingInfo(start, end, total) {
+    document.getElementById('showingStart').textContent = start;
+    document.getElementById('showingEnd').textContent = end;
+    document.getElementById('totalRecords').textContent = total;
+}
+
+function searchTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const dateFilter = document.getElementById("dateFilter").value;
+    
+    filteredRows = allRows.filter(row => {
+        // Search in ID_Transaksi, ID_Customer, Produk
+        const idTransaksiText = row.children[1].textContent || row.children[1].innerText;
+        const idCustomerText = row.children[2].textContent || row.children[2].innerText;
+        const produkText = row.children[3].textContent || row.children[3].innerText;
+        const tanggalText = row.children[0].textContent || row.children[0].innerText;
+        
+        const searchText = (idTransaksiText + ' ' + idCustomerText + ' ' + produkText).toLowerCase();
+        const matchSearch = filter === '' || searchText.indexOf(filter) > -1;
+        const matchDate = dateFilter === '' || tanggalText.indexOf(dateFilter) > -1;
+        
+        return matchSearch && matchDate;
+    });
+    
+    currentPage = 1;
+    renderTable();
+    renderPagination();
+}
+
+function filterByDate() {
+    searchTable(); // Reuse search function with date filter
+}
+
+// Prevent form submission on Enter in search box
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+    }
+});
+</script>
+{% endblock %}
